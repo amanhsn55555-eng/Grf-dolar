@@ -7,25 +7,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #14121e;
-            --bg-card: rgba(255,255,255,0.03);
-            --border-subtle: rgba(255,255,255,0.06);
-            --border-medium: rgba(255,255,255,0.1);
-            --gold: #ffd700;
-            --orange: #ff6b35;
-            --pink: #ff2e63;
-            --green: #2ecc71;
-            --text-primary: #fff;
-            --text-secondary: rgba(255,255,255,0.65);
-            --text-muted: rgba(255,255,255,0.4);
+            --bg-primary: #0a0a0f; --bg-secondary: #14121e; --bg-card: rgba(255,255,255,0.03);
+            --border-subtle: rgba(255,255,255,0.06); --border-medium: rgba(255,255,255,0.1);
+            --gold: #ffd700; --orange: #ff6b35; --pink: #ff2e63; --green: #2ecc71;
+            --text-primary: #fff; --text-secondary: rgba(255,255,255,0.65); --text-muted: rgba(255,255,255,0.4);
             --gradient-primary: linear-gradient(135deg, #ff6b35, #ff2e63);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-xl: 22px;
-            --shadow-glow: 0 4px 20px rgba(255,46,99,0.3);
-            --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 22px;
+            --transition: all 0.25s ease;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Tajawal', system-ui, sans-serif; }
@@ -44,10 +32,9 @@
         .tab-btn .tab-icon { font-size: 18px; }
         .tab-btn:hover { color: var(--text-primary); border-color: var(--border-medium); background: rgba(255,255,255,0.06); }
         .tab-btn.active { background: linear-gradient(135deg, rgba(255,107,53,0.25), rgba(255,46,99,0.2)); border-color: rgba(255,107,53,0.5); color: var(--text-primary); box-shadow: 0 6px 25px rgba(255,107,53,0.2); transform: translateY(-2px); }
-
         .search-toggle-btn, .create-room-btn { width: 40px; height: 40px; border-radius: var(--radius-md); border: 1.5px solid var(--border-medium); color: var(--text-primary); font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
         .search-toggle-btn { background: var(--bg-card); }
-        .create-room-btn { background: var(--gradient-primary); border: none; padding: 0 14px; width: auto; gap: 5px; font-size: 10px; font-weight: 700; box-shadow: var(--shadow-glow); }
+        .create-room-btn { background: var(--gradient-primary); border: none; padding: 0 14px; width: auto; gap: 5px; font-size: 10px; font-weight: 700; }
 
         .search-bar-container { padding: 0 4px 10px; position: sticky; top: 60px; z-index: 49; background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); }
         .search-input { width: 100%; padding: 10px 16px; background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-size: 13px; outline: none; transition: var(--transition); opacity: 0; max-height: 0; overflow: hidden; }
@@ -56,28 +43,26 @@
         .my-room-section { margin-bottom: 14px; display: none; }
         .my-room-section.visible { display: block; }
         .section-header { font-weight: 800; font-size: 14px; margin-bottom: 8px; color: var(--gold); display: flex; align-items: center; gap: 6px; }
-        .my-room-card { background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,46,99,0.15)); border: 2px solid rgba(255,107,53,0.5); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 12px; padding: 14px; box-shadow: 0 4px 20px rgba(255,107,53,0.15); }
+        .my-room-card { background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,46,99,0.15)); border: 2px solid rgba(255,107,53,0.5); border-radius: var(--radius-lg); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 12px; padding: 14px; }
         .my-room-card:hover { border-color: var(--gold); box-shadow: 0 8px 30px rgba(255,215,0,0.25); transform: translateY(-2px); }
         .my-room-card img { width: 60px; height: 60px; border-radius: var(--radius-md); object-fit: cover; background: var(--gradient-primary); flex-shrink: 0; border: 2px solid rgba(255,255,255,0.2); }
         .my-room-info { flex: 1; min-width: 0; }
         .my-room-name { font-weight: 800; font-size: 15px; }
 
         .rooms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .room-card { background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%); border: 1.5px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: var(--transition); position: relative; box-shadow: 0 2px 12px rgba(0,0,0,0.2); }
-        .room-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); z-index: 1; }
-        .room-card:hover { background: rgba(255,255,255,0.06); transform: translateY(-4px); border-color: rgba(255,255,255,0.2); box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,107,53,0.2) inset; }
+        .room-card { background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%); border: 1.5px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: var(--transition); position: relative; }
+        .room-card:hover { background: rgba(255,255,255,0.06); transform: translateY(-4px); border-color: rgba(255,255,255,0.2); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
         .room-card-image { width: 100%; aspect-ratio: 1; object-fit: cover; background: linear-gradient(135deg, #1a1a2e, #2d1b3d); }
         .room-card-body { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: rgba(0,0,0,0.3); }
         .room-card-name { font-weight: 700; font-size: 12px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .room-card-members { font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; flex-shrink: 0; background: rgba(255,255,255,0.05); padding: 3px 8px; border-radius: 12px; }
-        .room-card-members img { width: 14px; height: 14px; object-fit: contain; }
         .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s ease-in-out infinite; }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-        .room-badge { font-size: 8px; padding: 3px 8px; border-radius: 20px; font-weight: 700; position: absolute; top: 10px; left: 10px; z-index: 2; backdrop-filter: blur(8px); }
-        .badge-public { background: rgba(46,204,113,0.25); color: var(--green); border: 1px solid rgba(46,204,113,0.3); }
-        .badge-private { background: rgba(255,107,53,0.25); color: var(--orange); border: 1px solid rgba(255,107,53,0.3); }
-        .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); grid-column: 1/-1; font-size: 14px; }
+        .room-badge { font-size: 8px; padding: 3px 8px; border-radius: 20px; font-weight: 700; position: absolute; top: 10px; left: 10px; z-index: 2; }
+        .badge-public { background: rgba(46,204,113,0.25); color: var(--green); }
+        .badge-private { background: rgba(255,107,53,0.25); color: var(--orange); }
 
+        /* الأيقونات الجانبية في مكانها الأصلي - يسار */
         .side-icons { position: fixed; left: 12px; top: 50%; transform: translateY(-50%); display: none; flex-direction: column; gap: 10px; z-index: 250; }
         .side-icons.visible { display: flex; }
         .side-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(20,18,30,0.9); backdrop-filter: blur(20px); border: 1.5px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; transition: var(--transition); box-shadow: 0 6px 20px rgba(0,0,0,0.5); position: relative; }
@@ -107,7 +92,15 @@
         .pinned-message { background: linear-gradient(90deg, rgba(255,215,0,0.2), rgba(255,107,53,0.2)); border-bottom: 1px solid rgba(255,215,0,0.3); padding: 6px 14px; font-size: 12px; color: var(--gold); text-align: center; position: relative; z-index: 2; display: none; }
         .pinned-message.visible { display: block; }
 
-        .gift-toast-over-mic { position: absolute; top: 55px; left: 50%; transform: translateX(-50%); z-index: 15; background: linear-gradient(135deg, rgba(255,107,53,0.95), rgba(255,46,99,0.9)); border: 2px solid var(--gold); border-radius: 25px; padding: 8px 20px; display: none; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #fff; box-shadow: 0 8px 30px rgba(255,215,0,0.5); animation: giftToastPop 0.5s ease-out; pointer-events: none; white-space: nowrap; }
+        .gift-fullscreen { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; flex-direction: column; pointer-events: none; animation: giftFullFade 5s ease-in-out forwards; }
+        .gift-fullscreen.visible { display: flex; }
+        @keyframes giftFullFade { 0% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+        .gift-full-emoji { font-size: 80px; animation: giftFullBounce 0.6s ease-out; }
+        @keyframes giftFullBounce { 0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .gift-full-text { font-size: 18px; font-weight: 800; color: var(--gold); text-align: center; margin-top: 10px; background: rgba(0,0,0,0.6); padding: 10px 20px; border-radius: 25px; }
+        .gift-full-room { font-size: 13px; color: #fff; margin-top: 6px; background: rgba(255,107,53,0.5); padding: 6px 16px; border-radius: 20px; }
+
+        .gift-toast-over-mic { position: absolute; top: 55px; left: 50%; transform: translateX(-50%); z-index: 15; background: linear-gradient(135deg, rgba(255,107,53,0.95), rgba(255,46,99,0.9)); border: 2px solid var(--gold); border-radius: 25px; padding: 8px 20px; display: none; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #fff; box-shadow: 0 8px 30px rgba(255,215,0,0.5); animation: giftToastPop 0.5s ease-out; pointer-events: none; }
         .gift-toast-over-mic.visible { display: flex; }
         @keyframes giftToastPop { 0% { transform: translateX(-50%) scale(0.5); opacity: 0; } 60% { transform: translateX(-50%) scale(1.1); } 100% { transform: translateX(-50%) scale(1); opacity: 1; } }
 
@@ -119,19 +112,20 @@
         .mic-seat-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.2); display: block; }
         .mic-seat-name { font-size: 10px; color: rgba(255,255,255,0.85); text-align: center; margin-top: 2px; }
 
-        .premium-gifts-ticker { position: relative; z-index: 2; background: rgba(0,0,0,0.6); border-top: 1px solid rgba(255,215,0,0.3); border-bottom: 1px solid rgba(255,215,0,0.3); padding: 5px 0; overflow: hidden; height: 32px; display: none; margin: 4px 8px; border-radius: 20px; }
+        .premium-gifts-ticker { position: relative; z-index: 2; background: rgba(0,0,0,0.6); border-top: 1px solid rgba(255,215,0,0.3); border-bottom: 1px solid rgba(255,215,0,0.3); padding: 6px 0; overflow: hidden; height: 50px; display: none; margin: 4px 8px; border-radius: 20px; }
         .premium-gifts-ticker.visible { display: flex; align-items: center; }
-        .premium-gifts-track { display: flex; gap: 20px; animation: tickerScroll 20s linear infinite; white-space: nowrap; padding: 0 10px; }
+        .premium-gifts-track { display: flex; gap: 16px; animation: tickerScroll 25s linear infinite; white-space: nowrap; padding: 0 10px; }
         @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .premium-gift-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--gold); font-weight: 600; cursor: pointer; background: rgba(255,215,0,0.12); padding: 4px 12px; border-radius: 15px; transition: var(--transition); }
-        .premium-gift-item:hover { background: rgba(255,215,0,0.3); transform: scale(1.05); }
+        .premium-gift-item { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: var(--gold); font-weight: 600; cursor: pointer; background: rgba(255,215,0,0.1); padding: 6px 14px; border-radius: 12px; border: 1px solid rgba(255,215,0,0.2); }
+        .premium-gift-item:hover { background: rgba(255,215,0,0.25); }
+        .premium-gift-header { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 8px; }
+        .premium-gift-header img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 
-        .messages-area { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; position: relative; z-index: 1; }
+        .messages-area { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; position: relative; z-index: 1; }
         .messages-area::-webkit-scrollbar { width: 3px; }
         .messages-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
-        .msg-row { display: flex; align-items: flex-start; gap: 8px; padding: 4px 6px; max-width: 90%; animation: msgSlideUp 0.35s ease-out; }
-        @keyframes msgSlideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        .msg-mini-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg, #667eea, #f093fb); flex-shrink: 0; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; }
+        .msg-row { display: flex; align-items: flex-start; gap: 8px; padding: 3px 6px; max-width: 90%; }
+        .msg-mini-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg, #667eea, #f093fb); flex-shrink: 0; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; transition: var(--transition); }
         .msg-mini-avatar:hover { border-color: var(--gold); transform: scale(1.1); }
         .msg-sender { font-size: 11px; font-weight: 700; }
         .staff-badge { font-size: 8px; padding: 1px 5px; border-radius: 10px; font-weight: 600; }
@@ -141,45 +135,49 @@
 
         .chat-input-area { padding: 8px 12px; background: rgba(15,12,22,0.95); backdrop-filter: blur(20px); border-top: 1px solid var(--border-subtle); position: sticky; bottom: 0; display: flex; gap: 8px; align-items: center; z-index: 10; }
         .chat-input { flex: 1; padding: 10px 16px; background: rgba(255,255,255,0.06); border: 1.5px solid var(--border-medium); border-radius: 25px; color: var(--text-primary); font-size: 13px; outline: none; }
-        .chat-input:focus { border-color: rgba(255,107,53,0.5); background: rgba(255,255,255,0.1); }
-        .send-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--gradient-primary); border: none; color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .send-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--gradient-primary); border: none; color: #fff; font-size: 16px; cursor: pointer; }
 
-        .promotion-notification { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 600; background: rgba(20,18,30,0.97); border: 2px solid var(--gold); border-radius: 20px; padding: 24px; text-align: center; display: none; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 20px 60px rgba(255,215,0,0.3); animation: promoPopIn 0.5s ease-out; min-width: 280px; }
-        .promotion-notification.visible { display: flex; }
-        @keyframes promoPopIn { 0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; } 70% { transform: translate(-50%, -50%) scale(1.05); } 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
-        .promo-icon { font-size: 50px; }
-        .promo-title { font-size: 18px; font-weight: 800; color: var(--gold); }
-        .promo-detail { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.6; }
-        .promo-close { padding: 10px 30px; background: var(--gradient-primary); border: none; border-radius: 25px; color: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
+        /* نافذة الهدايا */
+        .gifts-full-panel { position: fixed; bottom: 0; left: 0; right: 0; height: 45%; background: rgba(15,12,22,0.98); backdrop-filter: blur(30px); border-top: 2px solid rgba(255,215,0,0.4); border-radius: 24px 24px 0 0; z-index: 350; display: none; flex-direction: column; padding: 18px; transform: translateY(100%); transition: transform 0.4s; }
+        .gifts-full-panel.visible { display: flex; transform: translateY(0); }
+        .gifts-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+        .gifts-tab { flex: 1; padding: 9px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-medium); background: rgba(255,255,255,0.03); color: var(--text-secondary); cursor: pointer; font-size: 11px; text-align: center; }
+        .gifts-tab.active { background: rgba(255,215,0,0.15); border-color: var(--gold); color: var(--gold); }
+        .gifts-grid-panel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; overflow-y: auto; margin-bottom: 10px; }
+        .gift-card { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: var(--radius-md); padding: 10px; text-align: center; cursor: pointer; }
+        .gift-card.selected { background: rgba(255,215,0,0.2); border-color: var(--gold); }
+        .gift-card .emoji { font-size: 34px; display: block; }
+        .gift-card .name { font-size: 10px; color: #fff; margin: 3px 0; }
+        .gift-card .price { font-size: 9px; color: var(--gold); }
+        .gift-controls { display: flex; align-items: center; gap: 10px; }
+        .qty-input { width: 60px; padding: 8px; background: rgba(255,255,255,0.08); border: 1.5px solid var(--border-medium); border-radius: var(--radius-sm); color: #fff; text-align: center; font-size: 14px; font-weight: 700; outline: none; }
 
-        .gifts-bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; height: 30%; background: rgba(20,18,30,0.98); backdrop-filter: blur(30px); border-top: 1px solid rgba(255,215,0,0.3); border-radius: 20px 20px 0 0; z-index: 350; display: none; flex-direction: column; padding: 16px; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
-        .gifts-bottom-sheet.visible { display: flex; transform: translateY(0); }
-        .gifts-bottom-sheet .gifts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; flex: 1; overflow-y: auto; }
-        .gifts-bottom-sheet .gift-item { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: var(--radius-md); padding: 8px; text-align: center; cursor: pointer; }
-        .gifts-bottom-sheet .gift-item.selected { background: rgba(255,215,0,0.2); border-color: var(--gold); }
-        .gifts-bottom-sheet .gift-emoji { font-size: 28px; }
-        .gifts-bottom-sheet .gift-price { font-size: 9px; color: var(--gold); }
-        .gifts-bottom-sheet .bottom-controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-        .gifts-bottom-sheet .qty-btn { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid var(--border-medium); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        /* نوافذ على اليسار */
+        .left-panel { position: fixed; top: 0; left: 0; width: 65%; height: 70%; background: rgba(15,12,22,0.98); backdrop-filter: blur(30px); border-right: 2px solid rgba(255,107,53,0.4); border-bottom: 2px solid rgba(255,107,53,0.4); border-radius: 0 0 24px 0; z-index: 320; display: none; flex-direction: column; overflow-y: auto; padding: 16px; transform: translateX(-100%); transition: transform 0.4s; }
+        .left-panel.visible { display: flex; transform: translateX(0); }
+        .left-panel.wide { width: 65%; height: 75%; }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .panel-header span { font-weight: 800; font-size: 15px; }
 
-        /* محادثة خاصة */
-        .private-chat-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 550; display: none; flex-direction: column; }
-        .private-chat-overlay.active { display: flex; }
-        .private-chat-header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(15,12,22,0.98); border-bottom: 1px solid var(--border-subtle); }
-        .private-chat-header img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.2); }
-        .private-chat-header-info { flex: 1; }
-        .private-chat-header-info .name { font-weight: 700; font-size: 14px; }
-        .private-chat-header-info .status { font-size: 10px; color: var(--text-muted); }
-        .private-chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
-        .private-msg { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 13px; line-height: 1.5; word-break: break-word; }
-        .private-msg.sent { background: var(--gradient-primary); margin-right: auto; border-bottom-right-radius: 4px; }
-        .private-msg.received { background: rgba(255,255,255,0.08); margin-left: auto; border-bottom-left-radius: 4px; }
-        .private-chat-input-area { display: flex; gap: 8px; padding: 10px 14px; background: rgba(15,12,22,0.98); border-top: 1px solid var(--border-subtle); }
-        .private-chat-input-area input { flex: 1; padding: 10px 14px; background: rgba(255,255,255,0.06); border: 1.5px solid var(--border-medium); border-radius: 25px; color: #fff; font-size: 12px; outline: none; }
-        .private-chat-input-area input:focus { border-color: rgba(255,107,53,0.5); }
-        .private-chat-actions { display: flex; gap: 6px; margin-right: 4px; }
+        .member-rect { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.04); margin-bottom: 6px; border: 1px solid var(--border-subtle); cursor: pointer; }
+        .member-rect:hover { background: rgba(255,255,255,0.08); }
+        .member-rect img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .member-rect .info { flex: 1; }
+        .member-rect .name { font-size: 12px; font-weight: 600; }
+        .member-rect .rank { font-size: 9px; color: var(--text-muted); }
+        .member-rect .actions { display: flex; gap: 4px; }
+        .action-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; border: none; color: #fff; }
+        .action-icon.friend { background: rgba(46,204,113,0.4); }
+        .action-icon.promote { background: rgba(255,215,0,0.4); }
+        .action-icon.ban { background: rgba(255,46,99,0.4); }
+        .action-icon.kick { background: rgba(255,107,53,0.4); }
 
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 500; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .settings-menu-vertical { display: flex; flex-direction: column; gap: 4px; }
+        .settings-menu-vitem { padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.03); border: 1.5px solid var(--border-subtle); color: var(--text-secondary); cursor: pointer; font-size: 12px; font-weight: 600; transition: var(--transition); display: flex; align-items: center; gap: 8px; }
+        .settings-menu-vitem:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .settings-menu-vitem.active { background: rgba(255,107,53,0.2); border-color: var(--orange); color: var(--orange); }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 500; display: none; align-items: center; justify-content: center; }
         .modal-overlay.active { display: flex; }
         .modal { background: rgba(20,18,30,0.98); border-radius: var(--radius-xl); padding: 22px; width: 90%; max-width: 460px; max-height: 85vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1); }
         .form-group { margin-bottom: 12px; }
@@ -191,70 +189,35 @@
         .submit-btn { width: 100%; padding: 12px; background: var(--gradient-primary); border: none; border-radius: var(--radius-md); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
         .submit-btn.danger { background: linear-gradient(135deg, #ff2e63, #c0392b); }
         .submit-btn.success { background: linear-gradient(135deg, #2ecc71, #27ae60); }
-        .icon-btn { background: rgba(255,255,255,0.06); border: 1px solid var(--border-medium); color: #fff; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+        .icon-btn { background: rgba(255,255,255,0.06); border: 1px solid var(--border-medium); color: #fff; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
         .profile-card { background: rgba(20,18,30,0.98); border-radius: var(--radius-xl); padding: 22px; width: 90%; max-width: 400px; max-height: 80vh; overflow-y: auto; border: 1px solid rgba(255,107,53,0.2); text-align: center; }
-        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,107,53,0.5); margin-bottom: 12px; }
+        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,107,53,0.5); }
         .profile-actions { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
         .profile-action-btn { padding: 7px 12px; border-radius: var(--radius-sm); border: none; font-size: 10px; cursor: pointer; color: #fff; font-weight: 600; }
-        .btn-friend { background: rgba(46,204,113,0.4); }
-        .btn-gift { background: rgba(255,215,0,0.4); }
-        .btn-kick { background: rgba(255,107,53,0.5); }
-        .btn-ban { background: rgba(255,46,99,0.6); }
-        .btn-promote { background: rgba(255,215,0,0.5); }
-        .btn-demote { background: rgba(255,107,53,0.5); }
 
-        .member-row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: var(--radius-sm); cursor: pointer; margin-bottom: 4px; }
-        .member-row:hover { background: rgba(255,255,255,0.06); }
-        .member-row-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg, #667eea, #f093fb); border: 2px solid rgba(255,255,255,0.15); }
-        .member-rank { font-size: 9px; padding: 2px 6px; border-radius: 10px; margin-right: 4px; }
-        .rank-owner { background: rgba(255,46,99,0.3); color: var(--pink); }
-        .rank-super { background: rgba(255,215,0,0.3); color: var(--gold); }
-        .rank-admin { background: rgba(255,107,53,0.3); color: var(--orange); }
+        .private-chat-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 550; display: none; flex-direction: column; }
+        .private-chat-overlay.active { display: flex; }
+        .private-chat-header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(15,12,22,0.98); border-bottom: 1px solid var(--border-subtle); }
+        .private-chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+        .private-msg { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 13px; }
+        .private-msg.sent { background: var(--gradient-primary); margin-right: auto; }
+        .private-msg.received { background: rgba(255,255,255,0.08); margin-left: auto; }
+        .private-chat-input-area { display: flex; gap: 8px; padding: 10px 14px; background: rgba(15,12,22,0.98); border-top: 1px solid var(--border-subtle); }
 
-        .settings-nav { display: flex; gap: 5px; margin-bottom: 14px; flex-wrap: wrap; }
-        .settings-nav-btn { padding: 7px 12px; border-radius: var(--radius-sm); background: var(--bg-card); border: 1.5px solid var(--border-subtle); color: var(--text-secondary); cursor: pointer; font-size: 10px; }
-        .settings-nav-btn.active { background: rgba(255,107,53,0.2); border-color: var(--orange); color: var(--orange); }
-        .settings-panel { display: none; }
-        .settings-panel.active { display: block; }
-        .settings-section { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; }
-        .settings-section h4 { font-size: 13px; color: var(--gold); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .shop-item { aspect-ratio: 1; border-radius: var(--radius-md); background-size: cover; background-position: center; cursor: pointer; border: 2px solid var(--border-subtle); position: relative; }
+        .shop-item.selected { border-color: var(--orange); }
+        .shop-price { position: absolute; bottom: 5px; left: 5px; background: rgba(0,0,0,0.7); color: var(--gold); padding: 2px 6px; border-radius: 10px; font-size: 8px; }
 
-        .staff-item { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.04); padding: 10px; border-radius: var(--radius-sm); margin-bottom: 6px; }
-        .staff-info { display: flex; align-items: center; gap: 10px; }
-        .staff-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #f093fb); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
-        .mini-btn { padding: 5px 10px; border-radius: var(--radius-sm); border: none; font-size: 9px; cursor: pointer; color: #fff; font-weight: 600; }
-        .mini-btn.remove { background: rgba(255,46,99,0.4); }
-        .mini-btn.save { background: rgba(46,204,113,0.4); }
-
-        .search-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: rgba(20,18,30,0.98); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); max-height: 200px; overflow-y: auto; z-index: 10; display: none; }
-        .search-dropdown.visible { display: block; }
-        .search-dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; }
-        .search-dropdown-item:hover { background: rgba(255,255,255,0.08); }
-
-        .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-        .shop-item { aspect-ratio: 1; border-radius: var(--radius-md); background-size: cover; background-position: center; cursor: pointer; border: 2px solid var(--border-subtle); position: relative; transition: var(--transition); }
-        .shop-item:hover { border-color: var(--gold); transform: scale(1.05); }
-        .shop-item.selected { border-color: var(--orange); box-shadow: 0 0 20px rgba(255,107,53,0.5); }
-        .shop-item.selected::after { content: '✅'; position: absolute; top: 5px; right: 5px; background: var(--green); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 10px; }
-        .shop-price { position: absolute; bottom: 5px; left: 5px; background: rgba(0,0,0,0.7); color: var(--gold); padding: 2px 6px; border-radius: 10px; font-size: 8px; font-weight: 700; }
-
-        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(20,18,30,0.95); border: 1px solid rgba(255,107,53,0.4); padding: 12px 24px; border-radius: var(--radius-md); z-index: 600; font-size: 14px; animation: toastIn 0.4s ease-out, toastOut 0.4s 2.1s ease-in forwards; backdrop-filter: blur(15px); display: flex; align-items: center; gap: 8px; }
+        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(20,18,30,0.95); border: 1px solid rgba(255,107,53,0.4); padding: 12px 24px; border-radius: var(--radius-md); z-index: 600; font-size: 14px; animation: toastIn 0.4s ease-out, toastOut 0.4s 2.1s ease-in forwards; display: flex; align-items: center; gap: 8px; }
         @keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(-30px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
         @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateX(-50%) translateY(-20px); } }
-
-        @media (max-width: 480px) {
-            .gifts-bottom-sheet .gifts-grid { grid-template-columns: repeat(4, 1fr); }
-            .rooms-grid { gap: 8px; }
-            .tab-btn { font-size: 9px; padding: 7px 3px; }
-        }
     </style>
 </head>
 <body>
-
 <div class="animated-bg"><div class="bg-orb"></div><div class="bg-orb"></div></div>
 
-<!-- الصفحة الرئيسية -->
 <div class="app-container" id="mainPage">
     <div class="top-bar">
         <button class="tab-btn active" data-tab="all"><span class="tab-icon"><i class="bi bi-globe-americas"></i></span><span class="tab-label">العامة</span></button>
@@ -268,20 +231,21 @@
     <div class="rooms-grid" id="allRoomsGrid"><div class="empty-state">🎧 جاري التحميل...</div></div>
 </div>
 
-<!-- حاوية الدردشة -->
 <div class="chat-container" id="chatContainer">
     <div class="side-icons" id="sideIcons">
         <div class="side-icon" id="sideGifts" title="الهدايا"><i class="bi bi-gift-fill"></i></div>
         <div class="side-icon" id="sideSettingsIcon" title="الإعدادات" style="display:none;"><i class="bi bi-gear-fill"></i></div>
+        <div class="side-icon" id="sideMembersIcon" title="المتواجدون"><i class="bi bi-people-fill"></i></div>
         <div class="side-icon" id="sideFriendsIcon" title="الأصدقاء"><i class="bi bi-person-heart"></i><span class="badge-dot" id="friendRequestBadge"></span></div>
     </div>
     <div class="room-top-bar">
         <div class="room-identity-box" id="roomIdentityBox"><img class="room-identity-avatar" id="chatRoomAvatar" src=""><div class="room-identity-info"><div class="room-identity-name" id="chatRoomName">---</div><div class="room-identity-id" id="chatRoomId">---</div></div></div>
-        <button class="like-btn" id="roomLikeBtn"><img src="https://images.emojiterra.com/google/noto-emoji/unicode-15.1/color/512px/1f339.png" style="width:24px;height:24px;"><span id="roomLikeCount">0</span></button>
+        <button class="like-btn" id="roomLikeBtn"><img src="https://images.emojiterra.com/google/noto-emoji/unicode-15.1/color/512px/1f339.png" style="width:24px;"><span id="roomLikeCount">0</span></button>
         <div class="members-widget" id="membersWidget"><div class="top-avatars-row" id="topAvatarsRow"></div><span class="members-count" id="membersCount">0</span></div>
     </div>
     <div class="room-main-area" id="roomMainArea" style="background-image:url('https://iili.io/CaSYQ8N.png');">
         <div class="pinned-message" id="pinnedMessage"></div>
+        <div class="gift-fullscreen" id="giftFullscreen"><span class="gift-full-emoji" id="giftFullEmoji">🎁</span><div class="gift-full-text" id="giftFullText"></div><div class="gift-full-room" id="giftFullRoom"></div></div>
         <div class="gift-toast-over-mic" id="giftToastOverMic"><span id="giftToastEmoji">🎁</span><span id="giftToastText"></span></div>
         <div class="mic-seats-row" id="micSeatsRow"></div>
         <div class="premium-gifts-ticker" id="premiumGiftsTicker"><div class="premium-gifts-track" id="premiumGiftsTrack"></div></div>
@@ -290,77 +254,57 @@
     <div class="chat-input-area"><input type="text" class="chat-input" id="chatInput" placeholder="اكتب رسالتك..."><button class="send-btn" id="sendBtn"><i class="bi bi-send-fill"></i></button></div>
 </div>
 
-<!-- إشعار الترقية -->
-<div class="promotion-notification" id="promotionNotification">
-    <span class="promo-icon" id="promoIcon">⭐</span>
-    <div class="promo-title" id="promoTitle"></div>
-    <div class="promo-detail" id="promoDetail"></div>
-    <button class="promo-close" id="promoCloseBtn">✅ حسناً</button>
+<!-- نافذة الهدايا -->
+<div class="gifts-full-panel" id="giftsFullPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-weight:800;">🎁 الهدايا</span><button class="icon-btn" id="closeGiftsPanel" style="width:28px;height:28px;"><i class="bi bi-x-lg"></i></button></div>
+    <div class="gifts-tabs"><div class="gifts-tab active" data-tier="normal">🌸 عادية</div><div class="gifts-tab" data-tier="medium">💫 متوسطة</div><div class="gifts-tab" data-tier="premium">👑 ثمينة</div></div>
+    <div class="gifts-grid-panel" id="giftsGridPanel"></div>
+    <div class="gift-controls"><span style="font-size:11px;">العدد:</span><input type="number" class="qty-input" id="giftQtyInput" value="1" min="1" max="999"><select id="giftRecipientSelect" style="flex:1;padding:8px;background:rgba(255,255,255,0.05);border:1px solid var(--border-medium);border-radius:8px;color:#fff;font-size:11px;"></select><button class="submit-btn" id="sendGiftFromPanel" style="width:auto;padding:8px 14px;">🎁</button></div>
 </div>
 
-<!-- نافذة الهدايا السفلية -->
-<div class="gifts-bottom-sheet" id="giftsBottomSheet">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-weight:800;font-size:14px;">🎁 إرسال هدية</span><button class="icon-btn" id="closeGiftsSheet" style="width:28px;height:28px;font-size:12px;"><i class="bi bi-x-lg"></i></button></div>
-    <div class="gifts-grid" id="giftsSheetGrid"></div>
-    <div class="bottom-controls">
-        <div class="qty-btn" id="sheetQtyMinus">−</div><span id="sheetQtyNum" style="font-weight:700;min-width:30px;text-align:center;">1</span><div class="qty-btn" id="sheetQtyPlus">+</div>
-        <select id="sheetRecipient" style="flex:1;padding:8px;background:rgba(255,255,255,0.05);border:1px solid var(--border-medium);border-radius:8px;color:#fff;font-size:11px;"></select>
-        <button class="submit-btn" id="sendSheetGiftBtn" style="width:auto;padding:8px 16px;">🎁</button>
+<!-- نافذة الإعدادات -->
+<div class="left-panel" id="settingsLeftPanel">
+    <div class="panel-header"><span>⚙️ إعدادات الغرفة</span><button class="icon-btn" id="closeSettingsLeft" style="width:28px;height:28px;"><i class="bi bi-x-lg"></i></button></div>
+    <div class="settings-menu-vertical" id="settingsMenuVertical">
+        <div class="settings-menu-vitem active" data-panel="set-img"><i class="bi bi-image"></i> تغيير الصورة</div>
+        <div class="settings-menu-vitem" data-panel="set-name"><i class="bi bi-pencil"></i> تغيير الاسم</div>
+        <div class="settings-menu-vitem" data-panel="set-features"><i class="bi bi-sliders"></i> الميزات</div>
+        <div class="settings-menu-vitem" data-panel="set-pinned"><i class="bi bi-pin-angle"></i> المثبتة</div>
+        <div class="settings-menu-vitem" data-panel="set-staff"><i class="bi bi-shield-shaded"></i> الطاقم</div>
+        <div class="settings-menu-vitem" data-panel="set-banned"><i class="bi bi-person-x"></i> المحظورين</div>
+        <div class="settings-menu-vitem" data-panel="set-shop"><i class="bi bi-shop"></i> المتجر</div>
+        <div class="settings-menu-vitem" data-panel="set-delete"><i class="bi bi-exclamation-triangle"></i> حذف/تعطيل</div>
     </div>
 </div>
 
-<!-- محادثة خاصة -->
+<!-- نافذة الأعضاء -->
+<div class="left-panel wide" id="membersLeftPanel">
+    <div class="panel-header"><span>👥 المتواجدون</span><button class="icon-btn" id="closeMembersLeft" style="width:28px;height:28px;"><i class="bi bi-x-lg"></i></button></div>
+    <div id="membersRectList"></div>
+</div>
+
+<!-- نافذة الأصدقاء -->
+<div class="left-panel" id="friendsLeftPanel">
+    <div class="panel-header"><span>👫 الأصدقاء</span><button class="icon-btn" id="closeFriendsLeft" style="width:28px;height:28px;"><i class="bi bi-x-lg"></i></button></div>
+    <div class="settings-menu-vertical" style="margin-bottom:12px;" id="friendsTabVertical">
+        <div class="settings-menu-vitem active" data-ftab="frequests"><i class="bi bi-envelope"></i> طلبات الصداقة</div>
+        <div class="settings-menu-vitem" data-ftab="fmessenger"><i class="bi bi-chat-dots"></i> الماسنجر</div>
+        <div class="settings-menu-vitem" data-ftab="ffriends"><i class="bi bi-people"></i> أصدقائي</div>
+    </div>
+    <div id="friendsTabContent" style="flex:1;overflow-y:auto;"></div>
+</div>
+
+<!-- مودالات -->
+<div class="modal-overlay" id="modalOverlay"><div class="modal"><div style="display:flex;justify-content:space-between;margin-bottom:16px;"><span>🎙️ إنشاء</span><button class="icon-btn" id="closeModalBtn"><i class="bi bi-x-lg"></i></button></div><div class="form-group"><label>الاسم *</label><input type="text" id="roomName"></div><div class="form-group"><label>الصورة</label><input type="url" id="roomImage"></div><button class="submit-btn" id="createRoomBtn">✨ إنشاء</button></div></div>
+<div class="modal-overlay" id="reactivateModal"><div class="modal" style="text-align:center;"><span style="font-size:50px;">🌸</span><h3 style="color:#ffd700;">غرفتك معطلة</h3><button class="submit-btn success" id="reactivateBtn" style="margin:8px 0;">✨ تنشيط</button><button class="submit-btn" id="createNewInsteadBtn" style="background:rgba(255,255,255,0.1);">🆕 جديدة</button></div></div>
+<div class="modal-overlay" id="profileModal"><div class="profile-card"><button class="icon-btn" style="position:absolute;top:12px;right:12px;" id="closeProfileBtn"><i class="bi bi-x-lg"></i></button><img class="profile-avatar" id="profileAvatar"><div id="profileName" style="font-weight:800;font-size:17px;"></div><div id="profileUid" style="font-size:11px;color:var(--text-muted);"></div><div class="profile-actions" id="profileActions"></div></div></div>
+<div class="modal-overlay" id="settingsSubModal"><div class="modal"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span id="settingsSubTitle">⚙️</span><button class="icon-btn" id="closeSettingsSub"><i class="bi bi-x-lg"></i></button></div><div id="settingsSubContent"></div></div></div>
+
 <div class="private-chat-overlay" id="privateChatOverlay">
-    <div class="private-chat-header">
-        <button class="icon-btn" id="closePrivateChat" style="width:30px;height:30px;font-size:12px;"><i class="bi bi-arrow-right"></i></button>
-        <img id="privateChatAvatar" src="" onerror="this.style.background='linear-gradient(135deg,#667eea,#f093fb)'">
-        <div class="private-chat-header-info">
-            <div class="name" id="privateChatName"></div>
-            <div class="status" id="privateChatStatus">محادثة خاصة</div>
-        </div>
-        <div class="private-chat-actions">
-            <button class="mini-btn remove" id="blockPrivateChat">🚫 حظر</button>
-            <button class="mini-btn remove" id="deletePrivateChat">🗑️ حذف</button>
-        </div>
-    </div>
+    <div class="private-chat-header"><button class="icon-btn" id="closePrivateChat" style="width:30px;height:30px;"><i class="bi bi-arrow-right"></i></button><img id="privateChatAvatar" style="width:40px;height:40px;border-radius:50%;"><div style="flex:1;"><div id="privateChatName" style="font-weight:700;"></div></div><button class="mini-btn" id="blockPrivateChat" style="background:rgba(255,46,99,0.4);padding:5px 10px;border-radius:8px;border:none;color:#fff;font-size:10px;">🚫</button><button class="mini-btn" id="deletePrivateChat" style="background:rgba(255,46,99,0.4);padding:5px 10px;border-radius:8px;border:none;color:#fff;font-size:10px;">🗑️</button></div>
     <div class="private-chat-messages" id="privateChatMessages"></div>
-    <div class="private-chat-input-area">
-        <input type="text" id="privateChatInput" placeholder="اكتب رسالة خاصة...">
-        <button class="send-btn" id="sendPrivateMsg" style="width:36px;height:36px;font-size:13px;"><i class="bi bi-send-fill"></i></button>
-    </div>
+    <div class="private-chat-input-area"><input type="text" id="privateChatInput" placeholder="رسالة..." style="flex:1;padding:10px;background:rgba(255,255,255,0.06);border:1px solid var(--border-medium);border-radius:25px;color:#fff;"><button class="send-btn" id="sendPrivateMsg" style="width:36px;height:36px;"><i class="bi bi-send-fill"></i></button></div>
 </div>
-
-<!-- مودال إنشاء غرفة -->
-<div class="modal-overlay" id="modalOverlay"><div class="modal"><div style="display:flex;justify-content:space-between;margin-bottom:16px;"><span style="font-weight:800;">🎙️ إنشاء غرفة</span><button class="icon-btn" id="closeModalBtn"><i class="bi bi-x-lg"></i></button></div><div class="form-group"><label>اسم الغرفة *</label><input type="text" id="roomName"></div><div class="form-group"><label>صورة الغرفة</label><input type="url" id="roomImage"></div><button class="submit-btn" id="createRoomBtn">✨ إنشاء</button></div></div>
-
-<!-- مودال إعادة تنشيط -->
-<div class="modal-overlay" id="reactivateModal"><div class="modal" style="text-align:center;"><span style="font-size:50px;">🌸</span><h3 style="color:#ffd700;">غرفتك معطلة</h3><p style="font-size:12px;color:rgba(255,255,255,0.6);margin:12px 0;">يمكنك إعادة تنشيطها</p><button class="submit-btn success" id="reactivateBtn" style="margin-bottom:8px;">✨ تنشيط</button><button class="submit-btn" id="createNewInsteadBtn" style="background:rgba(255,255,255,0.1);">🆕 جديدة</button></div></div>
-
-<!-- مودال الملف الشخصي -->
-<div class="modal-overlay" id="profileModal"><div class="profile-card"><button class="icon-btn" style="position:absolute;top:12px;right:12px;" id="closeProfileBtn"><i class="bi bi-x-lg"></i></button><img class="profile-avatar" id="profileAvatar" src=""><div style="font-weight:800;font-size:17px;" id="profileName"></div><div style="font-size:11px;color:var(--text-muted);"><span id="profileUid"></span><button class="profile-action-btn" style="padding:3px 8px;" id="copyIdBtn"><i class="bi bi-copy"></i></button></div><div class="profile-actions" id="profileActions"></div></div></div>
-
-<!-- مودال المتواجدين -->
-<div class="modal-overlay" id="membersListModal"><div class="modal" style="max-width:420px;"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span style="font-weight:800;">👥 المتواجدون</span><button class="icon-btn" id="closeMembersListBtn"><i class="bi bi-x-lg"></i></button></div><div id="membersListContainer"></div></div></div>
-
-<!-- مودال الإعدادات -->
-<div class="modal-overlay" id="settingsModal"><div class="modal"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span style="font-weight:800;">⚙️ الإعدادات</span><button class="icon-btn" id="closeSettingsBtn"><i class="bi bi-x-lg"></i></button></div>
-<div class="settings-nav">
-    <button class="settings-nav-btn active" data-panel="panel-general">🎨 تعديل</button>
-    <button class="settings-nav-btn" data-panel="panel-features">⚡ ميزات</button>
-    <button class="settings-nav-btn" data-panel="panel-pinned">📌 مثبتة</button>
-    <button class="settings-nav-btn" data-panel="panel-staff">👑 طاقم</button>
-    <button class="settings-nav-btn" data-panel="panel-banned">🚫 محظورين</button>
-    <button class="settings-nav-btn" data-panel="panel-shop">🛍️ متجر</button>
-    <button class="settings-nav-btn" data-panel="panel-delete">⚠️ حذف</button>
-</div>
-<div class="settings-panel active" id="panel-general"><div class="settings-section"><h4><i class="bi bi-palette-fill"></i> تعديل الغرفة</h4><div class="form-group"><label>اسم الغرفة</label><input type="text" id="settingsName"></div><button class="submit-btn" id="saveRoomSettingsBtn">💾 حفظ</button></div></div>
-<div class="settings-panel" id="panel-features"><div class="settings-section"><h4><i class="bi bi-sliders"></i> الميزات</h4><div class="toggle-group" id="settingsTypeToggle"><div class="toggle-btn active" data-type="public">🌍 عامة</div><div class="toggle-btn" data-type="private">🔒 خاصة</div></div><div class="form-group" id="settingsSecretGroup" style="display:none;"><label>الرمز السري</label><input type="text" id="settingsSecret"></div><button class="submit-btn" id="saveFeaturesBtn">💾 حفظ</button></div></div>
-<div class="settings-panel" id="panel-pinned"><div class="settings-section"><h4><i class="bi bi-pin-angle-fill"></i> الرسالة المثبتة</h4><textarea id="settingsPinnedMsg" rows="3" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border-medium);color:#fff;padding:10px;border-radius:8px;"></textarea><button class="submit-btn" id="savePinnedMsgBtn" style="margin-top:8px;">📌 تثبيت</button></div></div>
-<div class="settings-panel" id="panel-staff"><div class="settings-section"><h4><i class="bi bi-shield-shaded"></i> الطاقم الحالي</h4><div id="currentStaffListFull" style="max-height:350px;overflow-y:auto;"></div></div></div>
-<div class="settings-panel" id="panel-banned"><div class="settings-section"><h4><i class="bi bi-person-x-fill"></i> المحظورين</h4><div id="bannedUsersList" style="max-height:300px;overflow-y:auto;"></div></div></div>
-<div class="settings-panel" id="panel-shop"><div class="settings-section"><h4><i class="bi bi-shop"></i> المتجر</h4><div class="shop-grid" id="shopBackgrounds"></div><div style="font-size:11px;color:var(--gold);margin:8px 0;">🖼️ صور الغرف</div><div class="shop-grid" id="shopImages"></div><button class="submit-btn" id="applyShopItem">✅ تطبيق</button></div></div>
-<div class="settings-panel" id="panel-delete"><div class="settings-section"><h4><i class="bi bi-exclamation-triangle-fill"></i> إدارة</h4><p style="margin-bottom:10px;">الحالة: <span id="roomStatusText" style="color:#2ecc71;">● نشطة</span></p><button class="submit-btn" id="toggleRoomStatusBtn">⏸️ تعطيل</button><button class="submit-btn danger" id="deleteRoomBtn" style="margin-top:8px;">🗑️ حذف نهائي</button></div></div>
-</div></div>
 
 <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js';
@@ -376,166 +320,79 @@
     const DEFAULT_BG = 'https://iili.io/CaSYQ8N.png';
     const DEFAULT_CHAIR = 'https://iili.io/CYIRu5B.gif';
     const LEVEL_BADGE = 'https://iili.io/CYI1tbR.jpg';
-    const MEMBERS_ICON = 'https://cdn-icons-png.flaticon.com/512/681/681494.png';
-    const GIFTS = [
-        { id:'rose', emoji:'🌹', name:'وردة', price:10 },{ id:'tulip', emoji:'🌷', name:'توليب', price:15 },{ id:'heart', emoji:'💝', name:'قلب', price:25 },
-        { id:'crown', emoji:'👑', name:'تاج', price:50 },{ id:'diamond', emoji:'💎', name:'ألماس', price:100 },{ id:'star', emoji:'🌟', name:'نجمة', price:75 },
-        { id:'rocket', emoji:'🚀', name:'صاروخ', price:200 },{ id:'bouquet', emoji:'💐', name:'باقة', price:150 },{ id:'ring', emoji:'💍', name:'خاتم', price:300 },
-        { id:'fire', emoji:'🔥', name:'نار', price:120 },{ id:'rainbow', emoji:'🌈', name:'قوس قزح', price:180 }
-    ];
-    const SHOP_BG = [
-        { id:'bg1', url:'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=400', price:0 },{ id:'bg2', url:'https://images.unsplash.com/photo-1557683316-973673baf926?w=400', price:0 },
-        { id:'bg3', url:'https://images.unsplash.com/photo-1557682224-5b8590cd9ec5?w=400', price:0 },{ id:'bg4', url:'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400', price:50 },
-        { id:'bg5', url:'https://images.unsplash.com/photo-1533134486753-c833f0ed4866?w=400', price:75 },{ id:'bg6', url:'https://images.unsplash.com/photo-1507908708918-778587c9e563?w=400', price:30 }
-    ];
-    const SHOP_IMG = [
-        { id:'img1', url:'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400', price:0 },{ id:'img2', url:'https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=400', price:0 },
-        { id:'img3', url:'https://images.unsplash.com/photo-1563089145-599997674d42?w=400', price:40 },{ id:'img4', url:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400', price:60 }
-    ];
+    const NORMAL_GIFTS = [{ id:'rose', emoji:'🌹', name:'وردة', price:5 },{ id:'tulip', emoji:'🌷', name:'توليب', price:10 },{ id:'heart', emoji:'💝', name:'قلب', price:25 },{ id:'star', emoji:'🌟', name:'نجمة', price:40 },{ id:'clover', emoji:'🍀', name:'برسيم', price:55 },{ id:'ribbon', emoji:'🎀', name:'شريط', price:70 },{ id:'balloon', emoji:'🎈', name:'بالون', price:85 },{ id:'cookie', emoji:'🍪', name:'كوكيز', price:95 }];
+    const MEDIUM_GIFTS = [{ id:'crown', emoji:'👑', name:'تاج', price:150 },{ id:'diamond', emoji:'💎', name:'ألماس', price:200 },{ id:'fire', emoji:'🔥', name:'نار', price:300 },{ id:'rainbow', emoji:'🌈', name:'قوس قزح', price:450 },{ id:'unicorn', emoji:'🦄', name:'يونيكورن', price:600 },{ id:'dragon', emoji:'🐉', name:'تنين', price:750 },{ id:'phoenix', emoji:'🐦‍🔥', name:'فينيكس', price:850 },{ id:'comet', emoji:'☄️', name:'مذنب', price:950 }];
+    const PREMIUM_GIFTS = [{ id:'rocket', emoji:'🚀', name:'صاروخ', price:1200 },{ id:'bouquet', emoji:'💐', name:'باقة', price:1500 },{ id:'ring', emoji:'💍', name:'خاتم', price:2000 },{ id:'castle', emoji:'🏰', name:'قلعة', price:3000 },{ id:'galaxy', emoji:'🌌', name:'مجرة', price:5000 },{ id:'throne', emoji:'👑', name:'عرش', price:7500 },{ id:'blackhole', emoji:'🕳️', name:'ثقب أسود', price:9000 },{ id:'universe', emoji:'🌠', name:'كون', price:9999 }];
+    const SHOP_BG = [{ id:'bg1', url:'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=400', price:0 },{ id:'bg2', url:'https://images.unsplash.com/photo-1557683316-973673baf926?w=400', price:0 },{ id:'bg3', url:'https://images.unsplash.com/photo-1557682224-5b8590cd9ec5?w=400', price:0 },{ id:'bg4', url:'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400', price:50 },{ id:'bg5', url:'https://images.unsplash.com/photo-1533134486753-c833f0ed4866?w=400', price:75 },{ id:'bg6', url:'https://images.unsplash.com/photo-1507908708918-778587c9e563?w=400', price:30 }];
+    const SHOP_IMG = [{ id:'img1', url:'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400', price:0 },{ id:'img2', url:'https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=400', price:0 },{ id:'img3', url:'https://images.unsplash.com/photo-1563089145-599997674d42?w=400', price:40 },{ id:'img4', url:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400', price:60 }];
 
-    let currentUser=null, activeRoom=null, currentTab='all';
-    let messagesListener=null, activeUsersListener=null, micListener=null, presenceInterval=null;
+    let currentUser=null, activeRoom=null, currentTab='all', currentGiftTier='normal';
+    let messagesListener=null, activeUsersListener=null, micListener=null, presenceInterval=null, globalGiftsListener=null;
     let roomSettings={}, roomStaff={}, micSeats={1:null,2:null,3:null,4:null,5:null}, lockedSeats={}, mySeat=null;
     let allRoomsData=[], roomMemberCounts={}, activeUsersList=[], selectedProfileUid=null;
     let joinedRooms=new Set();
-    let selectedSheetGift=null, sheetGiftQty=1;
-    let giftToastTimeout=null;
+    let selectedPanelGift=null, panelGiftQty=1;
+    let giftToastTimeout=null, giftFullTimeout=null;
     let friendsList=[], friendRequests=[];
     let selectedShopBg=null, selectedShopImg=null;
     let myRoomData=null;
-    let shownPromotions=new Set();
     let globalPremiumGifts=[];
-    let globalGiftsListener=null;
     let privateChatFriend=null, privateChatListener=null;
+    let shownGiftIds=new Set();
 
     function $(id){return document.getElementById(id);}
-    function getUserLevel(uid){return Math.floor(Math.random()*50)+1;}
-    function getBadge(){return `<span style="display:inline-flex;width:16px;height:16px;border-radius:50%;vertical-align:middle;"><img src="${LEVEL_BADGE}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.outerHTML='⭐'"></span>`;}
-
-    function showToast(icon, message) {
-        const existing = document.querySelector('.toast');if(existing) existing.remove();
-        const t = document.createElement('div');t.className = 'toast';
-        t.innerHTML = `<span style="font-size:18px;">${icon}</span> ${message}`;
-        document.body.appendChild(t);setTimeout(() => { if(t.parentNode) t.remove(); }, 2500);
-    }
+    function getBadge(){return `<span style="display:inline-flex;width:16px;height:16px;border-radius:50%;"><img src="${LEVEL_BADGE}" style="width:100%;height:100%;border-radius:50%;" onerror="this.outerHTML='⭐'"></span>`;}
+    function showToast(icon, message) { const existing = document.querySelector('.toast');if(existing) existing.remove();const t = document.createElement('div');t.className = 'toast';t.innerHTML = `<span style="font-size:18px;">${icon}</span> ${message}`;document.body.appendChild(t);setTimeout(() => { if(t.parentNode) t.remove(); }, 2500); }
 
     function leaveRoom(){
-        leaveCurrentRoom();
-        if(messagesListener)messagesListener();if(activeUsersListener)activeUsersListener();if(micListener)micListener();
-        if(presenceInterval)clearInterval(presenceInterval);if(giftToastTimeout)clearTimeout(giftToastTimeout);
+        leaveCurrentRoom();if(messagesListener)messagesListener();if(activeUsersListener)activeUsersListener();if(micListener)micListener();
+        if(presenceInterval)clearInterval(presenceInterval);if(giftToastTimeout)clearTimeout(giftToastTimeout);if(giftFullTimeout)clearTimeout(giftFullTimeout);
         activeRoom=null;roomSettings={};roomStaff={};micSeats={1:null,2:null,3:null,4:null,5:null};lockedSeats={};mySeat=null;
         $('chatContainer').classList.remove('active');$('mainPage').classList.remove('hidden');
         $('sideIcons').classList.remove('visible');$('sideSettingsIcon').style.display='none';
-        $('messagesArea').innerHTML='';$('giftToastOverMic').classList.remove('visible');
+        $('messagesArea').innerHTML='';$('giftToastOverMic').classList.remove('visible');$('giftFullscreen').classList.remove('visible');
         updateGlobalPremiumTicker();loadRooms();
     }
-
     window.addEventListener('popstate',(e)=>{if(activeRoom){leaveRoom();e.preventDefault();history.pushState(null,'',location.href);}});
     $('searchToggleBtn').addEventListener('click',()=>{const si=$('searchInput');if(si.classList.contains('visible')){si.classList.remove('visible');si.value='';}else{si.classList.add('visible');si.focus();}renderContent();});
     $('searchInput').addEventListener('input',()=>renderContent());
     document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));this.classList.add('active');currentTab=this.dataset.tab;renderContent();}));
 
     async function findUserRoom(){if(!currentUser)return null;const q=query(collection(db,'rooms'),where('createdBy','==',currentUser.uid));const snap=await getDocs(q);if(!snap.empty){const d=snap.docs[0];return {id:d.id,...d.data()};}return null;}
-
-    $('openModalBtn').addEventListener('click',async()=>{
-        if(!currentUser)return showToast('⚠️','سجل الدخول');
-        const er=await findUserRoom();
-        if(er){if(er.deactivated){$('reactivateModal').dataset.roomId=er.id;$('reactivateModal').classList.add('active');return;}showToast('⚠️','لديك غرفة');return;}
-        $('modalOverlay').classList.add('active');
-    });
+    $('openModalBtn').addEventListener('click',async()=>{if(!currentUser)return showToast('⚠️','سجل الدخول');const er=await findUserRoom();if(er){if(er.deactivated){$('reactivateModal').dataset.roomId=er.id;$('reactivateModal').classList.add('active');return;}showToast('⚠️','لديك غرفة');return;}$('modalOverlay').classList.add('active');});
     $('reactivateBtn').addEventListener('click',async()=>{const rid=$('reactivateModal').dataset.roomId;if(rid){await updateDoc(doc(db,'rooms',rid),{deactivated:false});$('reactivateModal').classList.remove('active');showToast('🌸','تم');loadRooms();}});
     $('createNewInsteadBtn').addEventListener('click',async()=>{const rid=$('reactivateModal').dataset.roomId;if(rid){try{const msgs=await getDocs(collection(db,'rooms',rid,'messages'));msgs.forEach(async d=>await deleteDoc(d.ref));}catch(e){}await deleteDoc(doc(db,'rooms',rid));}$('reactivateModal').classList.remove('active');$('modalOverlay').classList.add('active');});
     $('closeModalBtn').addEventListener('click',()=>$('modalOverlay').classList.remove('active'));
-
     async function generateUniqueId(){let id,a=0;do{id=Math.floor(10000000+Math.random()*90000000).toString();const s=await getDocs(query(collection(db,'rooms'),where('customId','==',id)));if(s.empty)return id;a++;}while(a<30);return id;}
+    $('createRoomBtn').addEventListener('click',async()=>{if(!currentUser)return;const n=$('roomName').value.trim(),img=$('roomImage').value.trim();if(!n)return showToast('⚠️','اسم مطلوب');$('createRoomBtn').disabled=true;$('createRoomBtn').textContent='⏳';try{const cid=await generateUniqueId();await addDoc(collection(db,'rooms'),{customId:cid,name:n,image:img||'',capacity:50,type:'public',secretCode:null,createdBy:currentUser.uid,creatorName:currentUser.displayName||'مستخدم',createdAt:serverTimestamp(),bgImage:DEFAULT_BG,likes:0,likedBy:{},pinnedMessage:'',bannedUsers:{},deactivated:false,chatLocked:false});$('modalOverlay').classList.remove('active');showToast('✅','تم');loadRooms();}catch(e){showToast('❌','خطأ');}finally{$('createRoomBtn').disabled=false;$('createRoomBtn').textContent='✨ إنشاء';}});
 
-    $('createRoomBtn').addEventListener('click',async()=>{
-        if(!currentUser)return;const n=$('roomName').value.trim(),img=$('roomImage').value.trim();if(!n)return showToast('⚠️','اسم مطلوب');
-        $('createRoomBtn').disabled=true;$('createRoomBtn').textContent='⏳';
-        try{const cid=await generateUniqueId();await addDoc(collection(db,'rooms'),{customId:cid,name:n,image:img||'',capacity:50,type:'public',secretCode:null,createdBy:currentUser.uid,creatorName:currentUser.displayName||'مستخدم',createdAt:serverTimestamp(),bgImage:DEFAULT_BG,likes:0,likedBy:{},pinnedMessage:'',bannedUsers:{},deactivated:false});$('modalOverlay').classList.remove('active');showToast('✅','تم');loadRooms();}
-        catch(e){showToast('❌','خطأ');}finally{$('createRoomBtn').disabled=false;$('createRoomBtn').textContent='✨ إنشاء';}
-    });
+    function startGlobalGiftsListener(){if(globalGiftsListener)globalGiftsListener();globalGiftsListener=onSnapshot(query(collection(db,'globalGifts'),orderBy('createdAt','desc')),(s)=>{globalPremiumGifts=[];s.forEach(d=>{const g=d.data();if(g.isPremium)globalPremiumGifts.push(g);});updateGlobalPremiumTicker();});}
+    function updateGlobalPremiumTicker(){const ticker=$('premiumGiftsTicker'),track=$('premiumGiftsTrack');if(!activeRoom){ticker.classList.remove('visible');return;}if(globalPremiumGifts.length===0){ticker.classList.remove('visible');return;}ticker.classList.add('visible');track.innerHTML=(globalPremiumGifts.concat(globalPremiumGifts)).map(g=>`<span class="premium-gift-item" data-room-id="${g.roomId||''}"><div class="premium-gift-header"><img src="${g.roomImage||''}" onerror="this.style.display='none'"><span>${g.roomName||'غرفة'}</span></div> ${g.giftEmoji} ${g.fromName||''} → ${g.toName||''} ×${g.giftQty||1}</span>`).join(' ');track.querySelectorAll('.premium-gift-item').forEach(item=>{item.addEventListener('click',async()=>{const roomId=item.dataset.roomId;if(roomId&&roomId!==activeRoom?.id){const room=allRoomsData.find(r=>r.id===roomId);if(room){if(activeRoom)leaveCurrentRoom();openChatRoom(room);}}});});}
 
-    function startGlobalGiftsListener(){
-        if(globalGiftsListener)globalGiftsListener();
-        globalGiftsListener=onSnapshot(query(collection(db,'globalGifts'),orderBy('createdAt','desc')),(s)=>{
-            globalPremiumGifts=[];s.forEach(d=>{const g=d.data();const price=GIFTS.find(x=>x.id===g.giftId)?.price||0;if(g.giftQuantity*price>=100)globalPremiumGifts.push(g);});
-            updateGlobalPremiumTicker();
-        });
-    }
+    function showGiftFullscreen(g){if(giftFullTimeout)clearTimeout(giftFullTimeout);$('giftFullEmoji').textContent=g.giftEmoji||'🎁';$('giftFullText').textContent=`${g.fromName||''} أرسل ${g.giftName||''} ×${g.giftQty||1} إلى ${g.toName||''}`;$('giftFullRoom').textContent=`🏠 ${activeRoom?.name||''}`;$('giftFullscreen').classList.add('visible');giftFullTimeout=setTimeout(()=>{$('giftFullscreen').classList.remove('visible');},5000);}
+    function showGiftToastOverMic(g){if(giftToastTimeout)clearTimeout(giftToastTimeout);$('giftToastEmoji').textContent=g.giftEmoji||'🎁';$('giftToastText').textContent=`${g.fromName||''} → ${g.toName||''} ×${g.giftQty||1}`;$('giftToastOverMic').classList.add('visible');giftToastTimeout=setTimeout(()=>{$('giftToastOverMic').classList.remove('visible');},5000);}
 
-    function updateGlobalPremiumTicker(){
-        const ticker=$('premiumGiftsTicker'),track=$('premiumGiftsTrack');
-        if(!activeRoom){ticker.classList.remove('visible');return;}
-        if(globalPremiumGifts.length===0){ticker.classList.remove('visible');return;}
-        ticker.classList.add('visible');
-        track.innerHTML=(globalPremiumGifts.concat(globalPremiumGifts)).map(g=>{
-            const roomName=g.roomName||'غرفة';const roomId=g.roomId||'';
-            return `<span class="premium-gift-item" data-room-id="${roomId}">${g.giftEmoji||'🎁'} ${g.fromName||''} → ${g.toName||''} ×${g.giftQuantity||1} | 🏠 ${roomName}</span>`;
-        }).join(' ');
-        track.querySelectorAll('.premium-gift-item').forEach(item=>{item.addEventListener('click',async()=>{
-            const roomId=item.dataset.roomId;if(roomId&&roomId!==activeRoom?.id){const room=allRoomsData.find(r=>r.id===roomId);if(room){if(activeRoom)leaveCurrentRoom();openChatRoom(room);}}
-        });});
-    }
+    async function loadRooms(){const q=query(collection(db,'rooms'),orderBy('createdAt','desc'));const snap=await getDocs(q);allRoomsData=[];snap.forEach(d=>allRoomsData.push({id:d.id,...d.data()}));joinedRooms.clear();if(currentUser){const ls=await getDocs(query(collection(db,'rooms'),where('likedBy.'+currentUser.uid,'==',true)));ls.forEach(d=>joinedRooms.add(d.id));}for(const r of allRoomsData){try{const as=await getDocs(collection(db,'rooms',r.id,'activeUsers'));roomMemberCounts[r.id]=as.size;}catch(e){roomMemberCounts[r.id]=0;}}myRoomData=await findUserRoom();renderContent();}
+    function renderContent(){const mySec=$('myRoomSection');if(myRoomData&&!myRoomData.deactivated&&currentTab==='all'){mySec.classList.add('visible');const c=roomMemberCounts[myRoomData.id]||0;$('myRoomContainer').innerHTML=`<div class="my-room-card" data-room='${JSON.stringify(myRoomData).replace(/"/g,'&quot;')}'><img src="${myRoomData.image||''}" onerror="this.style.background='linear-gradient(135deg,#ff6b35,#ff2e63)'"><div class="my-room-info"><div class="my-room-name">${myRoomData.name}</div><div class="room-card-members" style="margin-top:4px;display:inline-flex;"><span class="live-dot"></span> ${c}</div></div></div>`;$('myRoomContainer').querySelector('.my-room-card').addEventListener('click',()=>openChatRoom(myRoomData));}else{mySec.classList.remove('visible');}$('allRoomsGrid').style.display='grid';renderRooms();}
+    function renderRooms(){const f=$('searchInput').value.trim();let rooms=allRoomsData;if(f)rooms=rooms.filter(r=>r.name?.includes(f)||r.customId?.includes(f));if(currentTab==='joined'&&currentUser)rooms=rooms.filter(r=>joinedRooms.has(r.id));if(currentTab==='friendsRooms'){const fu=new Set(friendsList.map(f=>f.uid));rooms=rooms.filter(r=>fu.has(r.createdBy));}if(currentTab==='all')rooms=rooms.filter(r=>!r.deactivated&&r.createdBy!==currentUser?.uid);$('allRoomsGrid').innerHTML=rooms.length?rooms.map(r=>`<div class="room-card" data-room='${JSON.stringify(r).replace(/"/g,'&quot;')}'><div style="position:relative;"><img class="room-card-image" src="${r.image||''}" onerror="this.style.background='linear-gradient(135deg,#ff6b35,#ff2e63)'"><span class="room-badge ${r.type==='public'?'badge-public':'badge-private'}">${r.type==='public'?'🌍':'🔒'}</span></div><div class="room-card-body"><span class="room-card-name">${r.name}</span><span class="room-card-members"><span class="live-dot"></span> ${roomMemberCounts[r.id]||0}</span></div></div>`).join(''):'<div class="empty-state">🎧 لا توجد غرف</div>';document.querySelectorAll('#allRoomsGrid .room-card').forEach(c=>c.addEventListener('click',()=>{try{openChatRoom(JSON.parse(c.dataset.room.replace(/&quot;/g,'"')));}catch(e){}}));}
 
-    function showGiftToastOverMic(g){
-        if(giftToastTimeout)clearTimeout(giftToastTimeout);
-        $('giftToastEmoji').textContent=g.giftEmoji||'🎁';
-        $('giftToastText').textContent=`${g.fromName||''} أرسل ×${g.giftQuantity||1} إلى ${g.toName||''}`;
-        $('giftToastOverMic').classList.add('visible');
-        giftToastTimeout=setTimeout(()=>{$('giftToastOverMic').classList.remove('visible');},5000);
-    }
-
-    async function loadRooms(){
-        const q=query(collection(db,'rooms'),orderBy('createdAt','desc'));const snap=await getDocs(q);allRoomsData=[];snap.forEach(d=>allRoomsData.push({id:d.id,...d.data()}));
-        joinedRooms.clear();if(currentUser){const ls=await getDocs(query(collection(db,'rooms'),where('likedBy.'+currentUser.uid,'==',true)));ls.forEach(d=>joinedRooms.add(d.id));}
-        for(const r of allRoomsData){try{const as=await getDocs(collection(db,'rooms',r.id,'activeUsers'));roomMemberCounts[r.id]=as.size;}catch(e){roomMemberCounts[r.id]=0;}}
-        myRoomData=await findUserRoom();renderContent();
-    }
-
-    function renderContent(){
-        const mySec=$('myRoomSection');
-        if(myRoomData&&!myRoomData.deactivated&&currentTab==='all'){mySec.classList.add('visible');const c=roomMemberCounts[myRoomData.id]||0;$('myRoomContainer').innerHTML=`<div class="my-room-card" data-room='${JSON.stringify(myRoomData).replace(/"/g,'&quot;')}'><img src="${myRoomData.image||''}" onerror="this.style.background='linear-gradient(135deg,#ff6b35,#ff2e63)'"><div class="my-room-info"><div class="my-room-name">${myRoomData.name}</div><div class="room-card-members" style="margin-top:4px;display:inline-flex;"><img src="${MEMBERS_ICON}" style="width:14px;height:14px;"><span class="live-dot"></span> ${c}</div></div></div>`;$('myRoomContainer').querySelector('.my-room-card').addEventListener('click',()=>openChatRoom(myRoomData));}else{mySec.classList.remove('visible');}
-        $('allRoomsGrid').style.display='grid';renderRooms();
-    }
-
-    function renderRooms(){
-        const f=$('searchInput').value.trim();let rooms=allRoomsData;
-        if(f)rooms=rooms.filter(r=>r.name?.includes(f)||r.customId?.includes(f));
-        if(currentTab==='joined'&&currentUser)rooms=rooms.filter(r=>joinedRooms.has(r.id));
-        if(currentTab==='friendsRooms'){const fu=new Set(friendsList.map(f=>f.uid));rooms=rooms.filter(r=>fu.has(r.createdBy));}
-        if(currentTab==='all')rooms=rooms.filter(r=>!r.deactivated&&r.createdBy!==currentUser?.uid);
-        $('allRoomsGrid').innerHTML=rooms.length?rooms.map(r=>`<div class="room-card" data-room='${JSON.stringify(r).replace(/"/g,'&quot;')}'><div style="position:relative;"><img class="room-card-image" src="${r.image||''}" onerror="this.style.background='linear-gradient(135deg,#ff6b35,#ff2e63)'"><span class="room-badge ${r.type==='public'?'badge-public':'badge-private'}">${r.type==='public'?'🌍':'🔒'}</span></div><div class="room-card-body"><span class="room-card-name">${r.name}</span><span class="room-card-members"><img src="${MEMBERS_ICON}" style="width:14px;height:14px;"><span class="live-dot"></span> ${roomMemberCounts[r.id]||0}</span></div></div>`).join(''):'<div class="empty-state">🎧 لا توجد غرف</div>';
-        document.querySelectorAll('#allRoomsGrid .room-card').forEach(c=>c.addEventListener('click',()=>{try{openChatRoom(JSON.parse(c.dataset.room.replace(/&quot;/g,'"')));}catch(e){}}));
-    }
-
-    async function openChatRoom(room){
-        if(!currentUser)return showToast('⚠️','سجل الدخول');if(room.type==='private'){const c=prompt('🔒 الرمز:');if(c!==room.secretCode)return showToast('❌','خطأ');}
-        if(activeRoom)leaveCurrentRoom();activeRoom=room;await loadRoomData(room);
-        $('chatRoomAvatar').src=room.image||'';$('chatRoomName').textContent=room.name;$('chatRoomId').textContent='🆔 '+room.customId;
-        $('roomLikeCount').textContent=room.likes||0;$('roomLikeBtn').classList.toggle('liked',joinedRooms.has(room.id));
-        $('mainPage').classList.add('hidden');$('chatContainer').classList.add('active');$('chatInput').focus();
-        $('sideIcons').classList.add('visible');
+    async function openChatRoom(room){if(!currentUser)return showToast('⚠️','سجل الدخول');if(room.type==='private'){const c=prompt('🔒 الرمز:');if(c!==room.secretCode)return showToast('❌','خطأ');}if(activeRoom)leaveCurrentRoom();activeRoom=room;await loadRoomData(room);
+        $('chatRoomAvatar').src=room.image||'';$('chatRoomName').textContent=room.name;$('chatRoomId').textContent='🆔 '+room.customId;$('roomLikeCount').textContent=room.likes||0;$('roomLikeBtn').classList.toggle('liked',joinedRooms.has(room.id));
+        $('mainPage').classList.add('hidden');$('chatContainer').classList.add('active');$('sideIcons').classList.add('visible');
         if(currentUser&&activeRoom.createdBy===currentUser.uid)$('sideSettingsIcon').style.display='flex';else $('sideSettingsIcon').style.display='none';
-        updateRoomBg();updatePinnedMessage();joinRoomPresence(room);buildMicSeats();
-        $('giftToastOverMic').classList.remove('visible');updateGlobalPremiumTicker();
-        if(messagesListener)messagesListener();
-        const isOwner=currentUser&&activeRoom.createdBy===currentUser.uid;const joinTime=new Date();
-        messagesListener=onSnapshot(query(collection(db,'rooms',room.id,'messages'),orderBy('createdAt','asc')),(s)=>{
-            $('messagesArea').innerHTML='';s.forEach(d=>{const msg=d.data();if(!msg.isGift&&(isOwner||(msg.createdAt?.toDate?.()||new Date())>=joinTime))renderMessage(msg,d.id);});scrollBottom();
-        });
-        onSnapshot(query(collection(db,'rooms',room.id,'gifts'),orderBy('createdAt','desc')),(s)=>{s.docChanges().forEach(change=>{if(change.type==='added')showGiftToastOverMic(change.doc.data());});});
-        listenActiveUsers(room);listenMicSeats(room);startPresenceHeartbeat();checkForPromotion(room);
-        history.pushState({room:true},'',location.href);
+        updateRoomBg();updatePinnedMessage();joinRoomPresence(room);buildMicSeats();$('giftToastOverMic').classList.remove('visible');$('giftFullscreen').classList.remove('visible');updateGlobalPremiumTicker();
+        if(messagesListener)messagesListener();const isOwner=currentUser&&activeRoom.createdBy===currentUser.uid;const joinTime=new Date();
+        messagesListener=onSnapshot(query(collection(db,'rooms',room.id,'messages'),orderBy('createdAt','asc')),(s)=>{$('messagesArea').innerHTML='';s.forEach(d=>{const msg=d.data();if(!msg.isGift&&(isOwner||(msg.createdAt?.toDate?.()||new Date())>=joinTime))renderMessage(msg,d.id);});scrollBottom();});
+        onSnapshot(query(collection(db,'rooms',room.id,'gifts'),orderBy('createdAt','desc')),(s)=>{s.docChanges().forEach(change=>{if(change.type==='added'){const g=change.doc.data();const giftKey=g.giftId+'_'+g.fromUid+'_'+g.toUid+'_'+g.createdAt?.toMillis?.();if(!shownGiftIds.has(giftKey)){shownGiftIds.add(giftKey);if(g.isPremium)showGiftFullscreen(g);else showGiftToastOverMic(g);}}});});
+        listenActiveUsers(room);listenMicSeats(room);startPresenceHeartbeat();history.pushState({room:true},'',location.href);
     }
 
     function updatePinnedMessage(){const msg=roomSettings.pinnedMessage||'';if(msg){$('pinnedMessage').textContent='📌 '+msg;$('pinnedMessage').classList.add('visible');}else $('pinnedMessage').classList.remove('visible');}
     function updateRoomBg(){$('roomMainArea').style.backgroundImage=roomSettings.bgImage?`url(${roomSettings.bgImage})`:`url(${DEFAULT_BG})`;}
-
     $('roomIdentityBox').addEventListener('click',()=>{if(activeRoom)showToast('📋','🆔 '+activeRoom.customId);});
     $('roomLikeBtn').addEventListener('click',async()=>{if(!activeRoom||!currentUser)return;const il=$('roomLikeBtn').classList.contains('liked');const lb={...(roomSettings.likedBy||{})};if(il){delete lb[currentUser.uid];joinedRooms.delete(activeRoom.id);await updateDoc(doc(db,'rooms',activeRoom.id),{likes:increment(-1),likedBy:lb});$('roomLikeBtn').classList.remove('liked');roomSettings.likes=Math.max(0,(roomSettings.likes||0)-1);}else{lb[currentUser.uid]=true;joinedRooms.add(activeRoom.id);await updateDoc(doc(db,'rooms',activeRoom.id),{likes:increment(1),likedBy:lb});$('roomLikeBtn').classList.add('liked');roomSettings.likes=(roomSettings.likes||0)+1;}$('roomLikeCount').textContent=roomSettings.likes||0;roomSettings.likedBy=lb;renderRooms();});
 
-    function buildMicSeats(){const row=$('micSeatsRow');row.innerHTML='';for(let i=1;i<=5;i++){const o=micSeats[i];row.innerHTML+=`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div class="mic-seat ${lockedSeats[i]?'locked':''} ${o?'occupied':''}" data-seat="${i}"><div class="ring-animated"></div><img class="mic-seat-img" src="${o?(o.avatar||DEFAULT_CHAIR):DEFAULT_CHAIR}" onerror="this.src='${DEFAULT_CHAIR}'"></div><div class="mic-seat-name">${o?o.name:''}</div></div>`;}document.querySelectorAll('.mic-seat').forEach(s=>s.addEventListener('click',function(){const n=parseInt(this.dataset.seat);if(!mySeat&&!lockedSeats[n])takeSeat(n);}));}
+    function buildMicSeats(){const row=$('micSeatsRow');row.innerHTML='';for(let i=1;i<=5;i++){const o=micSeats[i];row.innerHTML+=`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div class="mic-seat ${lockedSeats[i]?'locked':''} ${o?'occupied':''}" data-seat="${i}"><div class="ring-animated"></div><img class="mic-seat-img" src="${o?(o.avatar||DEFAULT_CHAIR):DEFAULT_CHAIR}"></div><div class="mic-seat-name">${o?o.name:''}</div></div>`;}document.querySelectorAll('.mic-seat').forEach(s=>s.addEventListener('click',function(){const n=parseInt(this.dataset.seat);if(!mySeat&&!lockedSeats[n])takeSeat(n);}));}
     async function takeSeat(n){if(mySeat||lockedSeats[n])return;mySeat=n;micSeats[n]={uid:currentUser.uid,name:currentUser.displayName||'مستخدم',avatar:currentUser.photoURL||''};await updateMicSeats();buildMicSeats();}
     async function updateMicSeats(){if(!activeRoom)return;await updateDoc(doc(db,'rooms',activeRoom.id,'micState','current'),{seats:micSeats,lockedSeats});}
     function listenMicSeats(room){if(micListener)micListener();micListener=onSnapshot(doc(db,'rooms',room.id,'micState','current'),(s)=>{if(s.exists()){const d=s.data();if(d.seats)micSeats=d.seats;if(d.lockedSeats)lockedSeats=d.lockedSeats;mySeat=null;for(let i=1;i<=5;i++)if(micSeats[i]?.uid===currentUser?.uid)mySeat=i;buildMicSeats();}});}
@@ -545,161 +402,121 @@
     async function leaveCurrentRoom(){if(mySeat){micSeats[mySeat]=null;mySeat=null;await updateMicSeats();}if(activeRoom)try{await deleteDoc(doc(db,'rooms',activeRoom.id,'activeUsers',currentUser.uid));}catch(e){}}
 
     function getRankPriority(u){if(u.uid===activeRoom?.createdBy)return 0;const sd=roomStaff[u.uid];if(sd){if(sd.role==='super')return 1;if(sd.role==='admin')return 2;}return 3;}
+    function listenActiveUsers(room){if(activeUsersListener)activeUsersListener();activeUsersListener=onSnapshot(collection(db,'rooms',room.id,'activeUsers'),(s)=>{activeUsersList=[];s.forEach(d=>activeUsersList.push(d.data()));activeUsersList.sort((a,b)=>{const pa=getRankPriority(a),pb=getRankPriority(b);if(pa!==pb)return pa-pb;return (a.name||'').localeCompare(b.name||'','ar');});$('membersCount').textContent=activeUsersList.length;$('topAvatarsRow').innerHTML=activeUsersList.slice(0,3).map((u,i)=>`<div class="top-mini-avatar" style="z-index:${3-i};">${u.avatar?`<img src="${u.avatar}" style="width:100%;height:100%;border-radius:50%;">`:(u.name||'?').charAt(0)}</div>`).join('');});}
 
-    function listenActiveUsers(room){
-        if(activeUsersListener)activeUsersListener();
-        activeUsersListener=onSnapshot(collection(db,'rooms',room.id,'activeUsers'),(s)=>{activeUsersList=[];s.forEach(d=>activeUsersList.push(d.data()));activeUsersList.sort((a,b)=>{const pa=getRankPriority(a),pb=getRankPriority(b);if(pa!==pb)return pa-pb;return (a.name||'').localeCompare(b.name||'','ar');});$('membersCount').textContent=activeUsersList.length;$('topAvatarsRow').innerHTML=activeUsersList.slice(0,3).map((u,i)=>`<div class="top-mini-avatar" style="z-index:${3-i};">${u.avatar?`<img src="${u.avatar}" style="width:100%;height:100%;border-radius:50%;">`:(u.name||'?').charAt(0)}</div>`).join('');});
-    }
-
-    $('membersWidget').addEventListener('click',()=>{if(!activeRoom)return;const c=$('membersListContainer');c.innerHTML=activeUsersList.map(u=>{let rb='';const p=getRankPriority(u);if(p===0)rb='<span class="member-rank rank-owner">👑</span>';else if(p===1)rb='<span class="member-rank rank-super">⭐</span>';else if(p===2)rb='<span class="member-rank rank-admin">🛡️</span>';return `<div class="member-row" data-uid="${u.uid}" data-name="${u.name||''}" data-avatar="${u.avatar||''}"><img class="member-row-avatar" src="${u.avatar||''}" onerror="this.style.background='linear-gradient(135deg,#667eea,#f093fb)'"><span>${u.name||'مستخدم'}</span>${rb}</div>`;}).join('');c.querySelectorAll('.member-row').forEach(r=>r.addEventListener('click',(e)=>{const el=e.currentTarget;$('membersListModal').classList.remove('active');showProfile(el.dataset.uid,el.dataset.name,el.dataset.avatar);}));$('membersListModal').classList.add('active');});
-    $('closeMembersListBtn').addEventListener('click',()=>$('membersListModal').classList.remove('active'));
-
-    function canManageUser(tuid){if(!currentUser||!activeRoom)return false;if(activeRoom.createdBy===currentUser.uid)return true;const ms=roomStaff[currentUser.uid];if(!ms)return false;if(tuid===activeRoom.createdBy)return false;const ts=roomStaff[tuid];if(ts&&ts.power>=ms.power)return false;return true;}
+    // ========== المتواجدون ==========
+    $('membersWidget').addEventListener('click',()=>{renderMembersPanel();$('membersLeftPanel').classList.add('visible');});
+    $('sideMembersIcon').addEventListener('click',()=>{renderMembersPanel();$('membersLeftPanel').classList.add('visible');});
+    $('closeMembersLeft').addEventListener('click',()=>$('membersLeftPanel').classList.remove('visible'));
     
-    function showProfile(uid,name,avatar){
-        selectedProfileUid=uid;$('profileAvatar').src=avatar||'';$('profileName').textContent=name||'مستخدم';$('profileUid').textContent=uid||'---';
-        const a=$('profileActions');a.innerHTML='';const isFriend=friendsList.some(f=>f.uid===uid);
-        if(uid!==currentUser?.uid){
-            if(!isFriend)a.innerHTML+=`<button class="profile-action-btn btn-friend" id="sfBtn">👫 صداقة</button>`;
-            a.innerHTML+=`<button class="profile-action-btn btn-gift" id="sgBtn">🎁 هدية</button>`;
-            if(activeRoom&&currentUser&&activeRoom.createdBy===currentUser.uid&&uid!==activeRoom.createdBy){const sd=roomStaff[uid];if(sd)a.innerHTML+=`<button class="profile-action-btn btn-demote" id="sdBtn">⬇️ إنزال</button>`;else a.innerHTML+=`<button class="profile-action-btn btn-promote" id="spBtn">⬆️ ترقية</button>`;}
-            if(canManageUser(uid)){a.innerHTML+=`<button class="profile-action-btn btn-kick" id="skBtn">👢 طرد</button>`;a.innerHTML+=`<button class="profile-action-btn btn-ban" id="sbBtn">🚫 حظر</button>`;}
-        }
-        $('profileModal').classList.add('active');
-        setTimeout(()=>{
-            $('sfBtn')?.addEventListener('click',()=>{sendFriendRequest(uid,name);$('profileModal').classList.remove('active');});
-            $('sgBtn')?.addEventListener('click',()=>{$('profileModal').classList.remove('active');openGiftsSheet(uid);});
-            $('spBtn')?.addEventListener('click',()=>{showPromoteDialog(uid,name,avatar);$('profileModal').classList.remove('active');});
-            $('sdBtn')?.addEventListener('click',async()=>{await deleteDoc(doc(db,'rooms',activeRoom.id,'staff',uid));delete roomStaff[uid];$('profileModal').classList.remove('active');showToast('⬇️','تم');});
-            $('skBtn')?.addEventListener('click',async()=>{await deleteDoc(doc(db,'rooms',activeRoom.id,'activeUsers',uid));$('profileModal').classList.remove('active');});
-            $('sbBtn')?.addEventListener('click',async()=>{const d=parseInt(prompt('أيام:',1))||1;const b={...(roomSettings.bannedUsers||{})};b[uid]={name,until:Date.now()+d*86400000};await updateDoc(doc(db,'rooms',activeRoom.id),{bannedUsers:b});await deleteDoc(doc(db,'rooms',activeRoom.id,'activeUsers',uid));$('profileModal').classList.remove('active');});
-        },100);
-    }
-    
-    function showPromoteDialog(uid,name,avatar){
-        const overlay=document.createElement('div');overlay.className='modal-overlay active';
-        overlay.innerHTML=`<div class="modal"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span style="font-weight:800;">⬆️ ترقية ${name}</span><button class="icon-btn" id="closePD"><i class="bi bi-x-lg"></i></button></div><div class="form-group"><label>الرتبة</label><select id="promoteRoleDialog"><option value="admin">ادمن</option><option value="super">سوبر</option></select></div><div class="form-group"><label>القوة</label><input type="number" id="promotePowerDialog" value="10" min="1" max="100"></div><div class="form-group"><label>المدة (أيام، 0=دائم)</label><input type="number" id="promoteDurationDialog" value="30" min="0"></div><button class="submit-btn" id="confirmPromoteBtn">⬆️ ترقية</button></div>`;
-        document.body.appendChild(overlay);overlay.querySelector('#closePD').addEventListener('click',()=>overlay.remove());overlay.addEventListener('click',(e)=>{if(e.target===overlay)overlay.remove();});
-        overlay.querySelector('#confirmPromoteBtn').addEventListener('click',async()=>{
-            const role=overlay.querySelector('#promoteRoleDialog').value,power=parseInt(overlay.querySelector('#promotePowerDialog').value)||10,dur=parseInt(overlay.querySelector('#promoteDurationDialog').value)||0;
-            const data={uid,name,avatar,role,power,permissions:{kick:true,ban:role==='super',unban:role==='super',promote:role==='super'},addedAt:serverTimestamp()};
-            if(dur>0)data.expiresAt=Timestamp.fromDate(new Date(Date.now()+dur*86400000));
-            await setDoc(doc(db,'rooms',activeRoom.id,'staff',uid),data);roomStaff[uid]=data;
-            if(uid===currentUser?.uid)showPromotionNotification(data);
-            overlay.remove();showToast('⬆️','تمت الترقية');
-        });
+    function canManageUser(tuid){if(!currentUser||!activeRoom)return false;if(activeRoom.createdBy===currentUser.uid)return true;const ms=roomStaff[currentUser.uid];if(!ms||!ms.permissions)return false;if(tuid===activeRoom.createdBy)return false;const ts=roomStaff[tuid];if(ts&&ts.power>=ms.power)return false;return true;}
+    function canPromote(){if(!currentUser||!activeRoom)return false;if(activeRoom.createdBy===currentUser.uid)return true;const ms=roomStaff[currentUser.uid];return ms&&ms.permissions?.promote;}
+
+    function renderMembersPanel(){const c=$('membersRectList');const isOwner=activeRoom?.createdBy===currentUser?.uid;const myStaff=roomStaff[currentUser?.uid];
+        c.innerHTML=activeUsersList.map(u=>{const isMe=u.uid===currentUser?.uid;const isRoomOwner=u.uid===activeRoom?.createdBy;let actions='';
+            if(!isMe&&(isOwner||(myStaff?.permissions?.kick||myStaff?.permissions?.ban||myStaff?.permissions?.promote))){
+                actions='<div class="actions">';
+                const isFriend=friendsList.some(f=>f.uid===u.uid);if(!isFriend)actions+=`<button class="action-icon friend" data-uid="${u.uid}" title="صداقة">👫</button>`;
+                if(canPromote()&&!isRoomOwner){const sd=roomStaff[u.uid];actions+=sd?`<button class="action-icon promote" data-uid="${u.uid}" title="إنزال">⬇️</button>`:`<button class="action-icon promote" data-uid="${u.uid}" title="ترقية">⬆️</button>`;}
+                if(canManageUser(u.uid)&&!isRoomOwner){actions+=`<button class="action-icon kick" data-uid="${u.uid}" title="طرد">👢</button><button class="action-icon ban" data-uid="${u.uid}" title="حظر">🚫</button>`;}
+                actions+='</div>';
+            }
+            let rank='';const p=getRankPriority(u);if(p===0)rank='<span class="rank" style="color:#ffd700;">👑 مالك</span>';else if(p===1)rank='<span class="rank" style="color:#ffd700;">⭐ سوبر</span>';else if(p===2)rank='<span class="rank" style="color:#ff6b35;">🛡️ ادمن</span>';
+            return `<div class="member-rect" data-uid="${u.uid}" data-name="${u.name||''}" data-avatar="${u.avatar||''}"><img src="${u.avatar||''}" onerror="this.style.background='linear-gradient(135deg,#667eea,#f093fb)'"><div class="info"><div class="name">${u.name||'مستخدم'}</div>${rank}</div>${actions}</div>`;
+        }).join('');
+        c.querySelectorAll('.member-rect').forEach(rect=>{rect.addEventListener('click',function(e){if(e.target.closest('.action-icon'))return;const uid=this.dataset.uid;const name=this.dataset.name;const avatar=this.dataset.avatar;if(uid===currentUser?.uid)return;showProfile(uid,name,avatar);$('membersLeftPanel').classList.remove('visible');});});
+        c.querySelectorAll('.action-icon.friend').forEach(b=>b.addEventListener('click',function(e){e.stopPropagation();const u=activeUsersList.find(u=>u.uid===this.dataset.uid);sendFriendRequest(this.dataset.uid,u?.name||'');}));
+        c.querySelectorAll('.action-icon.promote').forEach(b=>b.addEventListener('click',function(e){e.stopPropagation();const u=activeUsersList.find(u=>u.uid===this.dataset.uid);const sd=roomStaff[this.dataset.uid];if(sd){deleteDoc(doc(db,'rooms',activeRoom.id,'staff',this.dataset.uid));delete roomStaff[this.dataset.uid];showToast('⬇️','تم الإنزال');renderMembersPanel();}else{showPromoteDialog(this.dataset.uid,u?.name||'');}}));
+        c.querySelectorAll('.action-icon.kick').forEach(b=>b.addEventListener('click',async function(e){e.stopPropagation();await deleteDoc(doc(db,'rooms',activeRoom.id,'activeUsers',this.dataset.uid));showToast('👢','تم الطرد');}));
+        c.querySelectorAll('.action-icon.ban').forEach(b=>b.addEventListener('click',async function(e){e.stopPropagation();const d=parseInt(prompt('أيام:',1))||1;const banned={...roomSettings.bannedUsers};banned[this.dataset.uid]={name:activeUsersList.find(u=>u.uid===this.dataset.uid)?.name||'',until:Date.now()+d*86400000};await updateDoc(doc(db,'rooms',activeRoom.id),{bannedUsers:banned});await deleteDoc(doc(db,'rooms',activeRoom.id,'activeUsers',this.dataset.uid));showToast('🚫','تم الحظر');}));
     }
 
-    function showPromotionNotification(data){
-        const key=`${activeRoom?.id}_${data.role}_${data.power}`;if(shownPromotions.has(key))return;shownPromotions.add(key);
-        const roleName=data.role==='admin'?'ادمن 🛡️':'سوبر ⭐',expires=data.expiresAt?' | حتى: '+data.expiresAt.toDate().toLocaleDateString('ar-SA'):' | دائم';
-        $('promoIcon').textContent=data.role==='admin'?'🛡️':'⭐';$('promoTitle').textContent=`تمت ترقيتك إلى ${roleName}`;$('promoDetail').textContent=`القوة: ${data.power}${expires}`;$('promotionNotification').classList.add('visible');
-    }
-    $('promoCloseBtn').addEventListener('click',()=>$('promotionNotification').classList.remove('visible'));
+    function showPromoteDialog(uid,name){const overlay=document.createElement('div');overlay.className='modal-overlay active';overlay.innerHTML=`<div class="modal"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span>⬆️ ترقية ${name||''}</span><button class="icon-btn" id="closePD"><i class="bi bi-x-lg"></i></button></div><div class="form-group"><label>الرتبة</label><select id="promoteRoleDialog"><option value="admin">ادمن</option><option value="super">سوبر</option></select></div><div class="form-group"><label>القوة</label><input type="number" id="promotePowerDialog" value="10" min="1" max="100"></div><div class="form-group"><label>المدة (0=دائم)</label><input type="number" id="promoteDurationDialog" value="30" min="0"></div><button class="submit-btn" id="confirmPromoteBtn">⬆️ ترقية</button></div>`;document.body.appendChild(overlay);overlay.querySelector('#closePD').addEventListener('click',()=>overlay.remove());overlay.addEventListener('click',(e)=>{if(e.target===overlay)overlay.remove();});overlay.querySelector('#confirmPromoteBtn').addEventListener('click',async()=>{const role=overlay.querySelector('#promoteRoleDialog').value,power=parseInt(overlay.querySelector('#promotePowerDialog').value)||10,dur=parseInt(overlay.querySelector('#promoteDurationDialog').value)||0;const data={uid,name,role,power,permissions:{kick:true,ban:role==='super',unban:role==='super',promote:role==='super'},addedAt:serverTimestamp()};if(dur>0)data.expiresAt=Timestamp.fromDate(new Date(Date.now()+dur*86400000));await setDoc(doc(db,'rooms',activeRoom.id,'staff',uid),data);roomStaff[uid]=data;overlay.remove();showToast('⬆️','تمت الترقية');renderMembersPanel();});}
 
-    async function checkForPromotion(room){if(!currentUser)return;const staffSnap=await getDoc(doc(db,'rooms',room.id,'staff',currentUser.uid));if(staffSnap.exists())showPromotionNotification(staffSnap.data());}
-
+    function showProfile(uid,name,avatar){selectedProfileUid=uid;$('profileAvatar').src=avatar||'';$('profileName').textContent=name||'مستخدم';$('profileUid').textContent=uid||'---';const a=$('profileActions');a.innerHTML='';const isFriend=friendsList.some(f=>f.uid===uid);if(uid!==currentUser?.uid){if(!isFriend)a.innerHTML+=`<button class="profile-action-btn" id="sfBtn" style="background:rgba(46,204,113,0.4);">👫 صداقة</button>`;a.innerHTML+=`<button class="profile-action-btn" id="sgBtn" style="background:rgba(255,215,0,0.4);">🎁 هدية</button>`;if(activeRoom&&currentUser&&activeRoom.createdBy===currentUser.uid&&uid!==activeRoom.createdBy){const sd=roomStaff[uid];if(sd)a.innerHTML+=`<button class="profile-action-btn" id="sdBtn" style="background:rgba(255,107,53,0.5);">⬇️ إنزال</button>`;else a.innerHTML+=`<button class="profile-action-btn" id="spBtn" style="background:rgba(255,215,0,0.5);">⬆️ ترقية</button>`;}if(canManageUser(uid)){a.innerHTML+=`<button class="profile-action-btn" id="skBtn" style="background:rgba(255,107,53,0.5);">👢 طرد</button>`;a.innerHTML+=`<button class="profile-action-btn" id="sbBtn" style="background:rgba(255,46,99,0.6);">🚫 حظر</button>`;}}$('profileModal').classList.add('active');setTimeout(()=>{$('sfBtn')?.addEventListener('click',()=>{sendFriendRequest(uid,name);$('profileModal').classList.remove('active');});$('sgBtn')?.addEventListener('click',()=>{$('profileModal').classList.remove('active');openGiftsPanel(uid);});$('spBtn')?.addEventListener('click',()=>{showPromoteDialog(uid,name);$('profileModal').classList.remove('active');});$('sdBtn')?.addEventListener('click',async()=>{await deleteDoc(doc(db,'rooms',activeRoom.id,'staff',uid));delete roomStaff[uid];$('profileModal').classList.remove('active');showToast('⬇️','تم');});$('skBtn')?.addEventListener('click',async()=>{await deleteDoc(doc(db,'rooms',activeRoom.id,'activeUsers',uid));$('profileModal').classList.remove('active');});$('sbBtn')?.addEventListener('click',async()=>{const d=parseInt(prompt('أيام:',1))||1;const b={...roomSettings.bannedUsers};b[uid]={name,until:Date.now()+d*86400000};await updateDoc(doc(db,'rooms',activeRoom.id),{bannedUsers:b});await deleteDoc(doc(db,'rooms',activeRoom.id,'activeUsers',uid));$('profileModal').classList.remove('active');});},100);}
     $('closeProfileBtn').addEventListener('click',()=>$('profileModal').classList.remove('active'));
-    $('copyIdBtn').addEventListener('click',()=>{navigator.clipboard.writeText(selectedProfileUid||'');showToast('📋','تم');});
 
-    // نافذة الهدايا
-    function openGiftsSheet(preSelectedUid=null){
-        selectedSheetGift=null;sheetGiftQty=1;$('sheetQtyNum').textContent='1';
-        const grid=$('giftsSheetGrid');grid.innerHTML=GIFTS.map(g=>`<div class="gift-item ${selectedSheetGift===g.id?'selected':''}" data-gift="${g.id}"><span class="gift-emoji">${g.emoji}</span><span class="gift-price">💎${g.price}</span></div>`).join('');
-        grid.querySelectorAll('.gift-item').forEach(item=>item.addEventListener('click',()=>{selectedSheetGift=item.dataset.gift;grid.querySelectorAll('.gift-item').forEach(i=>i.classList.remove('selected'));item.classList.add('selected');}));
-        $('sheetRecipient').innerHTML=activeUsersList.filter(u=>u.uid!==currentUser?.uid).map(u=>`<option value="${u.uid}">${u.name||'مستخدم'}</option>`).join('');
-        if(preSelectedUid)$('sheetRecipient').value=preSelectedUid;$('giftsBottomSheet').classList.add('visible');
-    }
-    $('closeGiftsSheet').addEventListener('click',()=>$('giftsBottomSheet').classList.remove('visible'));
-    $('sheetQtyMinus').addEventListener('click',()=>{if(sheetGiftQty>1){sheetGiftQty--;$('sheetQtyNum').textContent=sheetGiftQty;}});
-    $('sheetQtyPlus').addEventListener('click',()=>{if(sheetGiftQty<99){sheetGiftQty++;$('sheetQtyNum').textContent=sheetGiftQty;}});
-    $('sendSheetGiftBtn').addEventListener('click',async()=>{
-        if(!selectedSheetGift)return showToast('⚠️','اختر هدية');if(!activeRoom||!currentUser)return;
-        const gift=GIFTS.find(g=>g.id===selectedSheetGift),tuid=$('sheetRecipient').value,recipient=activeUsersList.find(u=>u.uid===tuid),rname=recipient?.name||'مستخدم',senderName=currentUser.displayName||'مستخدم';
-        const giftData={giftEmoji:gift.emoji,giftId:gift.id,giftName:gift.name,giftQuantity:sheetGiftQty,fromUid:currentUser.uid,fromName:senderName,toUid:tuid,toName:rname,createdAt:serverTimestamp()};
-        await addDoc(collection(db,'rooms',activeRoom.id,'gifts'),giftData);
-        if(gift.price*sheetGiftQty>=100)await addDoc(collection(db,'globalGifts'),{...giftData,roomId:activeRoom.id,roomName:activeRoom.name});
-        $('giftsBottomSheet').classList.remove('visible');showToast('🎁','تم');
-    });
-    $('sideGifts').addEventListener('click',()=>{if(!activeRoom)return showToast('⚠️','ادخل غرفة');openGiftsSheet();});
+    // ========== الهدايا ==========
+    function openGiftsPanel(preSelectedUid=null){selectedPanelGift=null;panelGiftQty=1;$('giftQtyInput').value=1;currentGiftTier='normal';document.querySelectorAll('.gifts-tab').forEach(t=>t.classList.remove('active'));document.querySelector('.gifts-tab[data-tier="normal"]').classList.add('active');renderGiftsPanelGrid();$('giftRecipientSelect').innerHTML=activeUsersList.filter(u=>u.uid!==currentUser?.uid).map(u=>`<option value="${u.uid}">${u.name||'مستخدم'}</option>`).join('');if(preSelectedUid)$('giftRecipientSelect').value=preSelectedUid;$('giftsFullPanel').classList.add('visible');}
+    $('closeGiftsPanel').addEventListener('click',()=>$('giftsFullPanel').classList.remove('visible'));
+    document.querySelectorAll('.gifts-tab').forEach(t=>t.addEventListener('click',function(){document.querySelectorAll('.gifts-tab').forEach(x=>x.classList.remove('active'));this.classList.add('active');currentGiftTier=this.dataset.tier;renderGiftsPanelGrid();}));
+    function renderGiftsPanelGrid(){const gifts=currentGiftTier==='normal'?NORMAL_GIFTS:currentGiftTier==='medium'?MEDIUM_GIFTS:PREMIUM_GIFTS;$('giftsGridPanel').innerHTML=gifts.map(g=>`<div class="gift-card ${selectedPanelGift===g.id?'selected':''}" data-gift="${g.id}"><span class="emoji">${g.emoji}</span><span class="name">${g.name}</span><span class="price">💎${g.price}</span></div>`).join('');$('giftsGridPanel').querySelectorAll('.gift-card').forEach(card=>card.addEventListener('click',()=>{selectedPanelGift=card.dataset.gift;renderGiftsPanelGrid();}));}
+    $('sendGiftFromPanel').addEventListener('click',async()=>{if(!selectedPanelGift)return showToast('⚠️','اختر هدية');if(!activeRoom||!currentUser)return;const allGifts=[...NORMAL_GIFTS,...MEDIUM_GIFTS,...PREMIUM_GIFTS];const gift=allGifts.find(g=>g.id===selectedPanelGift);const qty=parseInt($('giftQtyInput').value)||1;if(qty<1||qty>999)return showToast('⚠️','1-999');const tuid=$('giftRecipientSelect').value;const recipient=activeUsersList.find(u=>u.uid===tuid);const rname=recipient?.name||'مستخدم';const senderName=currentUser.displayName||'مستخدم';const isPremium=currentGiftTier==='premium';const giftData={giftEmoji:gift.emoji,giftId:gift.id,giftName:gift.name,giftQty:qty,fromUid:currentUser.uid,fromName:senderName,toUid:tuid,toName:rname,createdAt:serverTimestamp(),isPremium};await addDoc(collection(db,'rooms',activeRoom.id,'gifts'),giftData);if(isPremium){await addDoc(collection(db,'globalGifts'),{...giftData,roomId:activeRoom.id,roomName:activeRoom.name,roomImage:activeRoom.image||''});}$('giftsFullPanel').classList.remove('visible');showToast('🎁','تم');});
+    $('sideGifts').addEventListener('click',()=>{if(!activeRoom)return showToast('⚠️','ادخل غرفة');openGiftsPanel();});
 
-    // الأصدقاء مع الماسنجر
+    // ========== الأصدقاء ==========
     async function sendFriendRequest(toUid,toName){await setDoc(doc(db,'friendRequests',currentUser.uid+'_'+toUid),{from:currentUser.uid,fromName:currentUser.displayName||'مستخدم',fromAvatar:currentUser.photoURL||'',to:toUid,toName,status:'pending',createdAt:serverTimestamp()});showToast('👫','تم');}
-    async function acceptFriendRequest(reqId,fromUid,fromName,fromAvatar){await updateDoc(doc(db,'friendRequests',reqId),{status:'accepted'});await setDoc(doc(db,'friends',currentUser.uid+'_'+fromUid),{uid:fromUid,name:fromName,avatar:fromAvatar,addedAt:serverTimestamp()});await setDoc(doc(db,'friends',fromUid+'_'+currentUser.uid),{uid:currentUser.uid,name:currentUser.displayName||'مستخدم',avatar:currentUser.photoURL||'',addedAt:serverTimestamp()});loadFriendData();}
-    async function rejectFriendRequest(reqId){await updateDoc(doc(db,'friendRequests',reqId),{status:'rejected'});loadFriendData();}
+    async function acceptFriendRequest(reqId,fromUid,fromName,fromAvatar){await updateDoc(doc(db,'friendRequests',reqId),{status:'accepted'});await setDoc(doc(db,'friends',currentUser.uid+'_'+fromUid),{uid:fromUid,name:fromName,avatar:fromAvatar,addedAt:serverTimestamp()});await setDoc(doc(db,'friends',fromUid+'_'+currentUser.uid),{uid:currentUser.uid,name:currentUser.displayName||'مستخدم',avatar:currentUser.photoURL||'',addedAt:serverTimestamp()});loadFriendData();renderFriendsPanel();}
+    async function rejectFriendRequest(reqId){await updateDoc(doc(db,'friendRequests',reqId),{status:'rejected'});loadFriendData();renderFriendsPanel();}
     async function loadFriendData(){if(!currentUser)return;const rs=await getDocs(query(collection(db,'friendRequests'),where('to','==',currentUser.uid),where('status','==','pending')));friendRequests=[];rs.forEach(d=>friendRequests.push({id:d.id,...d.data()}));const fs=await getDocs(collection(db,'friends'));friendsList=[];fs.forEach(d=>{const data=d.data();if(d.id.startsWith(currentUser.uid+'_'))friendsList.push(data);});updateFriendBadge();}
     function updateFriendBadge(){const b=$('friendRequestBadge');if(friendRequests.length>0){b.classList.add('visible');b.textContent=friendRequests.length>9?'9+':friendRequests.length;}else b.classList.remove('visible');}
 
-    $('sideFriendsIcon').addEventListener('click',()=>{
-        if(!currentUser)return;const overlay=document.createElement('div');overlay.className='modal-overlay active';
-        overlay.innerHTML=`<div class="modal" style="max-width:420px;"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span style="font-weight:800;">👫 الأصدقاء</span><button class="icon-btn" id="closeFM"><i class="bi bi-x-lg"></i></button></div><div id="friendsContent"></div></div>`;
-        document.body.appendChild(overlay);const c=overlay.querySelector('#friendsContent');let h='';
-        if(friendRequests.length>0){h+=`<div style="font-weight:800;font-size:12px;color:#ff6b35;margin:8px 0;">📩 طلبات (${friendRequests.length})</div>`;friendRequests.forEach(r=>{h+=`<div style="display:flex;align-items:center;gap:8px;padding:8px;background:rgba(255,255,255,0.03);border-radius:10px;margin:4px 0;"><img src="${r.fromAvatar||''}" style="width:36px;height:36px;border-radius:50%;"><div style="flex:1;font-size:12px;">${r.fromName}</div><button class="profile-action-btn btn-friend accept-req" data-reqid="${r.id}" data-fuid="${r.from}" data-fname="${r.fromName}" data-fav="${r.fromAvatar||''}">✅</button><button class="profile-action-btn btn-ban reject-req" data-reqid="${r.id}">❌</button></div>`;});}
-        h+=`<div style="font-weight:800;font-size:12px;color:#2ecc71;margin:8px 0;">👫 أصدقائي (${friendsList.length})</div>`;
-        h+=friendsList.length?friendsList.map(f=>`<div style="display:flex;align-items:center;gap:8px;padding:8px;background:rgba(255,255,255,0.03);border-radius:10px;margin:4px 0;cursor:pointer;" class="friend-item" data-uid="${f.uid}" data-name="${f.name}" data-avatar="${f.avatar||''}"><img src="${f.avatar||''}" style="width:36px;height:36px;border-radius:50%;"><div style="flex:1;font-size:12px;">${f.name}</div><button class="mini-btn save msg-friend-btn" data-uid="${f.uid}" data-name="${f.name}" data-avatar="${f.avatar||''}" style="background:rgba(255,215,0,0.3);">💬</button></div>`).join(''):'<p style="text-align:center;color:rgba(255,255,255,0.4);">لا يوجد أصدقاء</p>';
-        c.innerHTML=h;overlay.querySelector('#closeFM').addEventListener('click',()=>overlay.remove());overlay.addEventListener('click',(e)=>{if(e.target===overlay)overlay.remove();});
-        overlay.querySelectorAll('.accept-req').forEach(b=>b.addEventListener('click',function(){acceptFriendRequest(this.dataset.reqid,this.dataset.fuid,this.dataset.fname,this.dataset.fav);overlay.remove();}));
-        overlay.querySelectorAll('.reject-req').forEach(b=>b.addEventListener('click',function(){rejectFriendRequest(this.dataset.reqid);overlay.remove();}));
-        overlay.querySelectorAll('.msg-friend-btn').forEach(b=>b.addEventListener('click',function(e){e.stopPropagation();openPrivateChat(this.dataset.uid,this.dataset.name,this.dataset.avatar);overlay.remove();}));
-        overlay.querySelectorAll('.friend-item').forEach(b=>b.addEventListener('click',function(){showProfile(this.dataset.uid,this.dataset.name,this.dataset.avatar);overlay.remove();}));
-    });
+    $('sideFriendsIcon').addEventListener('click',()=>{if(!currentUser)return;document.querySelectorAll('#friendsTabVertical .settings-menu-vitem').forEach(b=>b.classList.remove('active'));document.querySelector('#friendsTabVertical .settings-menu-vitem[data-ftab="frequests"]').classList.add('active');renderFriendsPanel();$('friendsLeftPanel').classList.add('visible');});
+    $('closeFriendsLeft').addEventListener('click',()=>$('friendsLeftPanel').classList.remove('visible'));
+    document.querySelectorAll('#friendsTabVertical .settings-menu-vitem').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('#friendsTabVertical .settings-menu-vitem').forEach(x=>x.classList.remove('active'));this.classList.add('active');renderFriendsPanel();}));
 
-    // ========== الماسنجر الخاص ==========
-    function openPrivateChat(uid,name,avatar){
-        privateChatFriend={uid,name,avatar};$('privateChatAvatar').src=avatar||'';$('privateChatName').textContent=name;$('privateChatStatus').textContent='محادثة خاصة';
-        $('privateChatMessages').innerHTML='';$('privateChatOverlay').classList.add('active');
-        const chatId=[currentUser.uid,uid].sort().join('_');
-        if(privateChatListener)privateChatListener();
-        privateChatListener=onSnapshot(query(collection(db,'privateChats',chatId,'messages'),orderBy('createdAt','asc')),(s)=>{$('privateChatMessages').innerHTML='';s.forEach(d=>renderPrivateMsg(d.data()));scrollPrivate();});
+    function renderFriendsPanel(){const activeTab=document.querySelector('#friendsTabVertical .settings-menu-vitem.active')?.dataset.ftab||'frequests';const c=$('friendsTabContent');let h='';
+        if(activeTab==='frequests'){if(friendRequests.length===0)h='<p style="text-align:center;color:rgba(255,255,255,0.4);padding:20px;">لا توجد طلبات</p>';else friendRequests.forEach(r=>{h+=`<div style="display:flex;align-items:center;gap:8px;padding:8px;background:rgba(255,255,255,0.03);border-radius:10px;margin:4px 0;"><img src="${r.fromAvatar||''}" style="width:36px;height:36px;border-radius:50%;"><div style="flex:1;font-size:12px;">${r.fromName}</div><button class="profile-action-btn accept-req" data-reqid="${r.id}" data-fuid="${r.from}" data-fname="${r.fromName}" data-fav="${r.fromAvatar||''}" style="background:rgba(46,204,113,0.4);padding:5px 8px;">✅</button><button class="profile-action-btn reject-req" data-reqid="${r.id}" style="background:rgba(255,46,99,0.4);padding:5px 8px;">❌</button></div>`;});}
+        else if(activeTab==='fmessenger'){if(friendsList.length===0)h='<p style="text-align:center;color:rgba(255,255,255,0.4);padding:20px;">لا توجد محادثات</p>';else friendsList.forEach(f=>{h+=`<div style="display:flex;align-items:center;gap:8px;padding:8px;background:rgba(255,255,255,0.03);border-radius:10px;margin:4px 0;cursor:pointer;" class="msg-friend-item" data-uid="${f.uid}" data-name="${f.name}" data-avatar="${f.avatar||''}"><img src="${f.avatar||''}" style="width:36px;height:36px;border-radius:50%;"><div style="flex:1;font-size:12px;">${f.name}</div><button class="mini-btn" style="background:rgba(255,215,0,0.3);padding:5px 10px;border-radius:8px;border:none;color:#fff;">💬</button></div>`;});}
+        else{if(friendsList.length===0)h='<p style="text-align:center;color:rgba(255,255,255,0.4);padding:20px;">لا يوجد أصدقاء</p>';else friendsList.forEach(f=>{h+=`<div style="display:flex;align-items:center;gap:8px;padding:8px;background:rgba(255,255,255,0.03);border-radius:10px;margin:4px 0;cursor:pointer;" class="friend-item" data-uid="${f.uid}" data-name="${f.name}" data-avatar="${f.avatar||''}"><img src="${f.avatar||''}" style="width:36px;height:36px;border-radius:50%;"><div style="flex:1;font-size:12px;">${f.name}</div></div>`;});}
+        c.innerHTML=h;
+        c.querySelectorAll('.accept-req').forEach(b=>b.addEventListener('click',function(){acceptFriendRequest(this.dataset.reqid,this.dataset.fuid,this.dataset.fname,this.dataset.fav);}));
+        c.querySelectorAll('.reject-req').forEach(b=>b.addEventListener('click',function(){rejectFriendRequest(this.dataset.reqid);}));
+        c.querySelectorAll('.msg-friend-item').forEach(b=>b.addEventListener('click',function(){openPrivateChat(this.dataset.uid,this.dataset.name,this.dataset.avatar);$('friendsLeftPanel').classList.remove('visible');}));
+        c.querySelectorAll('.friend-item').forEach(b=>b.addEventListener('click',function(){showProfile(this.dataset.uid,this.dataset.name,this.dataset.avatar);$('friendsLeftPanel').classList.remove('visible');}));
     }
-    function renderPrivateMsg(m){const d=document.createElement('div');d.className=`private-msg ${m.from===currentUser.uid?'sent':'received'}`;d.textContent=m.text;$('privateChatMessages').appendChild(d);}
-    function scrollPrivate(){requestAnimationFrame(()=>{$('privateChatMessages').scrollTop=$('privateChatMessages').scrollHeight;});}
+
+    function openPrivateChat(uid,name,avatar){privateChatFriend={uid,name,avatar};$('privateChatAvatar').src=avatar||'';$('privateChatName').textContent=name;$('privateChatMessages').innerHTML='';$('privateChatOverlay').classList.add('active');const chatId=[currentUser.uid,uid].sort().join('_');if(privateChatListener)privateChatListener();privateChatListener=onSnapshot(query(collection(db,'privateChats',chatId,'messages'),orderBy('createdAt','asc')),(s)=>{$('privateChatMessages').innerHTML='';s.forEach(d=>{const m=d.data();const el=document.createElement('div');el.className=`private-msg ${m.from===currentUser.uid?'sent':'received'}`;el.textContent=m.text;$('privateChatMessages').appendChild(el);});$('privateChatMessages').scrollTop=$('privateChatMessages').scrollHeight;});}
     $('closePrivateChat').addEventListener('click',()=>{$('privateChatOverlay').classList.remove('active');if(privateChatListener)privateChatListener();privateChatFriend=null;});
-    $('sendPrivateMsg').addEventListener('click',sendPrivateMessage);
-    $('privateChatInput').addEventListener('keydown',(e)=>{if(e.key==='Enter')sendPrivateMessage();});
-    function sendPrivateMessage(){const t=$('privateChatInput').value.trim();if(!t||!privateChatFriend)return;const chatId=[currentUser.uid,privateChatFriend.uid].sort().join('_');addDoc(collection(db,'privateChats',chatId,'messages'),{text:t,from:currentUser.uid,to:privateChatFriend.uid,createdAt:serverTimestamp()});$('privateChatInput').value='';}
+    $('sendPrivateMsg').addEventListener('click',()=>{const t=$('privateChatInput').value.trim();if(!t||!privateChatFriend)return;const chatId=[currentUser.uid,privateChatFriend.uid].sort().join('_');addDoc(collection(db,'privateChats',chatId,'messages'),{text:t,from:currentUser.uid,to:privateChatFriend.uid,createdAt:serverTimestamp()});$('privateChatInput').value='';});
+    $('privateChatInput').addEventListener('keydown',(e)=>{if(e.key==='Enter')$('sendPrivateMsg').click();});
     $('blockPrivateChat').addEventListener('click',async()=>{if(!privateChatFriend)return;await updateDoc(doc(db,'friends',currentUser.uid+'_'+privateChatFriend.uid),{blocked:true});$('privateChatOverlay').classList.remove('active');showToast('🚫','تم الحظر');});
-    $('deletePrivateChat').addEventListener('click',async()=>{if(!privateChatFriend)return;const chatId=[currentUser.uid,privateChatFriend.uid].sort().join('_');const msgs=await getDocs(collection(db,'privateChats',chatId,'messages'));msgs.forEach(async d=>await deleteDoc(d.ref));$('privateChatOverlay').classList.remove('active');showToast('🗑️','تم الحذف');});
+    $('deletePrivateChat').addEventListener('click',async()=>{if(!privateChatFriend)return;const chatId=[currentUser.uid,privateChatFriend.uid].sort().join('_');const msgs=await getDocs(collection(db,'privateChats',chatId,'messages'));msgs.forEach(async d=>await deleteDoc(d.ref));$('privateChatOverlay').classList.remove('active');showToast('🗑️','تم');});
 
-    // الإعدادات
-    $('sideSettingsIcon').addEventListener('click',openSettingsModal);
-    $('closeSettingsBtn').addEventListener('click',()=>$('settingsModal').classList.remove('active'));
-    document.querySelectorAll('.settings-nav-btn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.settings-nav-btn').forEach(x=>x.classList.remove('active'));this.classList.add('active');document.querySelectorAll('.settings-panel').forEach(p=>p.classList.remove('active'));$(this.dataset.panel).classList.add('active');if(this.dataset.panel==='panel-shop')renderShopItems();if(this.dataset.panel==='panel-banned')renderBannedUsers();if(this.dataset.panel==='panel-staff')renderStaffFull();if(this.dataset.panel==='panel-delete')updateDeletePanel();}));
+    // ========== الإعدادات ==========
+    $('sideSettingsIcon').addEventListener('click',()=>{if(!activeRoom||!currentUser||activeRoom.createdBy!==currentUser.uid)return;$('settingsLeftPanel').classList.add('visible');});
+    $('closeSettingsLeft').addEventListener('click',()=>$('settingsLeftPanel').classList.remove('visible'));
+    
+    document.querySelectorAll('#settingsMenuVertical .settings-menu-vitem').forEach(item=>item.addEventListener('click',function(){
+        document.querySelectorAll('#settingsMenuVertical .settings-menu-vitem').forEach(x=>x.classList.remove('active'));
+        this.classList.add('active');
+        const panel=this.dataset.panel;
+        if(panel==='set-img')openSettingsSub('🖼️ تغيير الصورة',`<div class="form-group"><label>رابط الصورة</label><input type="url" id="setRoomImage" value="${activeRoom?.image||''}"></div><button class="submit-btn" id="saveRoomImageBtn">💾 حفظ</button>`);
+        else if(panel==='set-name')openSettingsSub('✏️ تغيير الاسم',`<div class="form-group"><label>اسم الغرفة</label><input type="text" id="setRoomName" value="${roomSettings.name||''}"></div><button class="submit-btn" id="saveRoomNameBtn">💾 حفظ</button>`);
+        else if(panel==='set-features'){const isPublic=roomSettings.type==='public';openSettingsSub('⚡ الميزات',`<div class="toggle-group" id="settingsTypeToggle3"><div class="toggle-btn ${isPublic?'active':''}" data-type="public">🌍 عامة</div><div class="toggle-btn ${!isPublic?'active':''}" data-type="private">🔒 خاصة</div></div><div class="form-group" id="settingsSecretGroup3" style="display:${!isPublic?'block':'none'};"><label>الرمز</label><input type="text" id="settingsSecret3" value="${roomSettings.secretCode||''}"></div><button class="submit-btn" id="saveFeatures3Btn">💾 حفظ</button>`);}
+        else if(panel==='set-pinned')openSettingsSub('📌 الرسالة المثبتة',`<textarea id="setPinnedMsg" rows="4" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border-medium);color:#fff;padding:10px;border-radius:8px;">${roomSettings.pinnedMessage||''}</textarea><button class="submit-btn" id="savePinned3Btn" style="margin-top:8px;">📌 تثبيت</button>`);
+        else if(panel==='set-staff'){const staff=Object.values(roomStaff);const h=staff.length?staff.map(s=>`<div class="member-rect"><div class="info"><div class="name">${s.role==='admin'?'🛡️':'⭐'} ${s.name||'مستخدم'}</div><div class="rank">قوة:${s.power} ${s.expiresAt?'| ينتهي: '+s.expiresAt.toDate().toLocaleDateString('ar-SA'):'| دائم'}</div></div><button class="mini-btn remove" data-uid="${s.uid}" style="background:rgba(255,46,99,0.4);padding:5px 10px;border-radius:8px;border:none;color:#fff;">إنزال</button></div>`).join(''):'<p style="color:rgba(255,255,255,0.4);">لا يوجد طاقم</p>';openSettingsSub('👑 الطاقم',h);}
+        else if(panel==='set-banned'){const banned=roomSettings.bannedUsers||{};const entries=Object.entries(banned);const h=entries.length?entries.map(([uid,d])=>`<div class="member-rect"><div class="info"><div class="name">${d.name||'مستخدم'}</div><div class="rank">حتى ${new Date(d.until).toLocaleDateString('ar-SA')}</div></div><button class="mini-btn save" data-uid="${uid}" style="background:rgba(46,204,113,0.4);padding:5px 10px;border-radius:8px;border:none;color:#fff;">فك</button></div>`).join(''):'<p style="color:rgba(255,255,255,0.4);">لا يوجد محظورين</p>';openSettingsSub('🚫 المحظورين',h);}
+        else if(panel==='set-shop'){selectedShopBg=null;selectedShopImg=null;const h=`<div style="font-size:11px;color:var(--gold);margin-bottom:8px;">🎨 خلفيات</div><div class="shop-grid">${SHOP_BG.map(bg=>`<div class="shop-item ${roomSettings.bgImage===bg.url?'selected':''}" style="background-image:url('${bg.url}')" data-type="bg" data-url="${bg.url}"><span class="shop-price">${bg.price>0?'💎'+bg.price:'مجاني'}</span></div>`).join('')}</div><div style="font-size:11px;color:var(--gold);margin:8px 0;">🖼️ صور الغرف</div><div class="shop-grid">${SHOP_IMG.map(img=>`<div class="shop-item ${activeRoom?.image===img.url?'selected':''}" style="background-image:url('${img.url}')" data-type="img" data-url="${img.url}"><span class="shop-price">${img.price>0?'💎'+img.price:'مجاني'}</span></div>`).join('')}</div><button class="submit-btn" id="applyShop3Btn">✅ تطبيق</button>`;openSettingsSub('🛍️ المتجر',h);}
+        else if(panel==='set-delete'){const d=roomSettings.deactivated||false;openSettingsSub('⚠️ إدارة',`<p>الحالة: <span style="color:${d?'#ff2e63':'#2ecc71'};">● ${d?'معطلة':'نشطة'}</span></p><button class="submit-btn ${d?'success':''}" id="toggleRoom3Btn">${d?'🔄 تنشيط':'⏸️ تعطيل'}</button><button class="submit-btn danger" id="deleteRoom3Btn" style="margin-top:8px;">🗑️ حذف نهائي</button>`);}
+    }));
 
-    function openSettingsModal(){
-        if(!activeRoom||!currentUser||activeRoom.createdBy!==currentUser.uid)return;
-        $('settingsName').value=roomSettings.name||'';$('settingsPinnedMsg').value=roomSettings.pinnedMessage||'';
-        document.querySelectorAll('#settingsTypeToggle .toggle-btn').forEach(b=>{b.classList.remove('active');if(b.dataset.type===roomSettings.type)b.classList.add('active');});
-        $('settingsSecretGroup').style.display=roomSettings.type==='private'?'block':'none';$('settingsSecret').value=roomSettings.secretCode||'';
-        document.querySelectorAll('.settings-nav-btn').forEach(b=>b.classList.remove('active'));document.querySelector('.settings-nav-btn[data-panel="panel-general"]').classList.add('active');
-        document.querySelectorAll('.settings-panel').forEach(p=>p.classList.remove('active'));$('panel-general').classList.add('active');
-        updateDeletePanel();$('settingsModal').classList.add('active');
+    function openSettingsSub(title,html){$('settingsSubTitle').textContent=title;$('settingsSubContent').innerHTML=html;$('settingsSubModal').classList.add('active');
+        setTimeout(()=>{
+            $('saveRoomImageBtn')?.addEventListener('click',async()=>{const img=$('setRoomImage').value.trim();await updateDoc(doc(db,'rooms',activeRoom.id),{image:img});roomSettings.image=img;$('chatRoomAvatar').src=img;$('settingsSubModal').classList.remove('active');showToast('✅','تم');});
+            $('saveRoomNameBtn')?.addEventListener('click',async()=>{const n=$('setRoomName').value.trim();await updateDoc(doc(db,'rooms',activeRoom.id),{name:n});roomSettings.name=n;$('chatRoomName').textContent=n;$('settingsSubModal').classList.remove('active');showToast('✅','تم');});
+            $('settingsTypeToggle3')?.addEventListener('click',(e)=>{if(e.target.classList.contains('toggle-btn')){document.querySelectorAll('#settingsTypeToggle3 .toggle-btn').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');$('settingsSecretGroup3').style.display=e.target.dataset.type==='private'?'block':'none';}});
+            $('saveFeatures3Btn')?.addEventListener('click',async()=>{const type=document.querySelector('#settingsTypeToggle3 .active')?.dataset.type||'public',s=$('settingsSecret3').value.trim(),u={type};if(type==='private')u.secretCode=s;else u.secretCode=null;await updateDoc(doc(db,'rooms',activeRoom.id),u);Object.assign(roomSettings,u);$('settingsSubModal').classList.remove('active');showToast('✅','تم');});
+            $('savePinned3Btn')?.addEventListener('click',async()=>{const m=$('setPinnedMsg').value.trim();await updateDoc(doc(db,'rooms',activeRoom.id),{pinnedMessage:m});roomSettings.pinnedMessage=m;updatePinnedMessage();$('settingsSubModal').classList.remove('active');showToast('📌','تم');});
+            $('applyShop3Btn')?.addEventListener('click',async()=>{const u={};if(selectedShopBg){u.bgImage=selectedShopBg;roomSettings.bgImage=selectedShopBg;updateRoomBg();}if(selectedShopImg){u.image=selectedShopImg;roomSettings.image=selectedShopImg;$('chatRoomAvatar').src=selectedShopImg;}if(Object.keys(u).length===0)return showToast('⚠️','اختر');await updateDoc(doc(db,'rooms',activeRoom.id),u);$('settingsSubModal').classList.remove('active');showToast('✅','تم');loadRooms();});
+            $('toggleRoom3Btn')?.addEventListener('click',async()=>{const ns=!roomSettings.deactivated;await updateDoc(doc(db,'rooms',activeRoom.id),{deactivated:ns});roomSettings.deactivated=ns;showToast(ns?'⏸️':'✅',ns?'تم التعطيل':'تم التنشيط');if(ns)leaveRoom();loadRooms();$('settingsSubModal').classList.remove('active');});
+            $('deleteRoom3Btn')?.addEventListener('click',async()=>{if(!confirm('⚠️ حذف نهائي؟'))return;try{const ms=await getDocs(collection(db,'rooms',activeRoom.id,'messages'));ms.forEach(async d=>await deleteDoc(d.ref));}catch(e){}await deleteDoc(doc(db,'rooms',activeRoom.id));$('settingsSubModal').classList.remove('active');showToast('🗑️','تم');leaveRoom();loadRooms();});
+            document.querySelectorAll('#settingsSubContent .shop-item').forEach(item=>item.addEventListener('click',function(){const t=this.dataset.type;if(t==='bg'){document.querySelectorAll('#settingsSubContent .shop-item[data-type="bg"]').forEach(i=>i.classList.remove('selected'));this.classList.add('selected');selectedShopBg=this.dataset.url;}else{document.querySelectorAll('#settingsSubContent .shop-item[data-type="img"]').forEach(i=>i.classList.remove('selected'));this.classList.add('selected');selectedShopImg=this.dataset.url;}}));
+            document.querySelectorAll('#settingsSubContent .mini-btn.remove').forEach(b=>b.addEventListener('click',async function(){await deleteDoc(doc(db,'rooms',activeRoom.id,'staff',this.dataset.uid));delete roomStaff[this.dataset.uid];$('settingsSubModal').classList.remove('active');showToast('⬇️','تم');}));
+            document.querySelectorAll('#settingsSubContent .mini-btn.save').forEach(b=>b.addEventListener('click',async function(){const nb={...roomSettings.bannedUsers};delete nb[this.dataset.uid];await updateDoc(doc(db,'rooms',activeRoom.id),{bannedUsers:nb});roomSettings.bannedUsers=nb;$('settingsSubModal').classList.remove('active');showToast('✅','تم فك الحظر');}));
+        },100);
     }
+    $('closeSettingsSub').addEventListener('click',()=>$('settingsSubModal').classList.remove('active'));
 
-    $('settingsTypeToggle').addEventListener('click',(e)=>{if(e.target.classList.contains('toggle-btn')){document.querySelectorAll('#settingsTypeToggle .toggle-btn').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');$('settingsSecretGroup').style.display=e.target.dataset.type==='private'?'block':'none';}});
-    $('saveRoomSettingsBtn').addEventListener('click',async()=>{const n=$('settingsName').value.trim();await updateDoc(doc(db,'rooms',activeRoom.id),{name:n});roomSettings.name=n;$('chatRoomName').textContent=n;$('settingsModal').classList.remove('active');showToast('✅','تم');loadRooms();});
-    $('saveFeaturesBtn').addEventListener('click',async()=>{const type=document.querySelector('#settingsTypeToggle .active')?.dataset.type||'public',s=$('settingsSecret').value.trim(),u={type};if(type==='private')u.secretCode=s;else u.secretCode=null;await updateDoc(doc(db,'rooms',activeRoom.id),u);Object.assign(roomSettings,u);$('settingsModal').classList.remove('active');showToast('✅','تم');});
-    $('savePinnedMsgBtn').addEventListener('click',async()=>{const m=$('settingsPinnedMsg').value.trim();await updateDoc(doc(db,'rooms',activeRoom.id),{pinnedMessage:m});roomSettings.pinnedMessage=m;updatePinnedMessage();$('settingsModal').classList.remove('active');showToast('📌','تم');});
-
-    function renderStaffFull(){const c=$('currentStaffListFull');const staff=Object.values(roomStaff);c.innerHTML=staff.length?staff.map(s=>`<div class="staff-item"><div class="staff-info"><div class="staff-avatar">${s.role==='admin'?'🛡️':'⭐'}</div><div class="staff-details"><div style="font-weight:600;">${s.name||'مستخدم'} - ${s.role==='admin'?'ادمن':'سوبر'} (قوة:${s.power})</div><small>${s.uid} ${s.expiresAt?'| ينتهي: '+s.expiresAt.toDate().toLocaleDateString('ar-SA'):'| دائم'}</small></div></div><button class="mini-btn remove" data-uid="${s.uid}">إنزال</button></div>`).join(''):'<p style="text-align:center;color:rgba(255,255,255,0.4);">لا يوجد طاقم</p>';c.querySelectorAll('.mini-btn.remove').forEach(b=>b.addEventListener('click',async function(){await deleteDoc(doc(db,'rooms',activeRoom.id,'staff',this.dataset.uid));delete roomStaff[this.dataset.uid];renderStaffFull();}));}
-    function renderBannedUsers(){const c=$('bannedUsersList');const b=roomSettings.bannedUsers||{};const e=Object.entries(b);c.innerHTML=e.length?e.map(([uid,d])=>`<div class="staff-item"><div class="staff-info"><div class="staff-avatar">🚫</div><div><div style="font-weight:600;">${d.name||'مستخدم'}</div><small>${uid} - حتى ${new Date(d.until).toLocaleDateString('ar-SA')}</small></div></div><button class="mini-btn save" data-uid="${uid}">فك</button></div>`).join(''):'<p style="text-align:center;color:rgba(255,255,255,0.4);">لا يوجد محظورين</p>';c.querySelectorAll('.mini-btn.save').forEach(b=>b.addEventListener('click',async function(){const nb={...roomSettings.bannedUsers};delete nb[this.dataset.uid];await updateDoc(doc(db,'rooms',activeRoom.id),{bannedUsers:nb});roomSettings.bannedUsers=nb;renderBannedUsers();}));}
-
-    function renderShopItems(){selectedShopBg=null;selectedShopImg=null;$('shopBackgrounds').innerHTML=SHOP_BG.map(bg=>`<div class="shop-item ${roomSettings.bgImage===bg.url?'selected':''}" style="background-image:url('${bg.url}')" data-type="bg" data-url="${bg.url}"><span class="shop-price">${bg.price>0?'💎'+bg.price:'مجاني'}</span></div>`).join('');$('shopImages').innerHTML=SHOP_IMG.map(img=>`<div class="shop-item ${activeRoom?.image===img.url?'selected':''}" style="background-image:url('${img.url}')" data-type="img" data-url="${img.url}"><span class="shop-price">${img.price>0?'💎'+img.price:'مجاني'}</span></div>`).join('');document.querySelectorAll('#shopBackgrounds .shop-item, #shopImages .shop-item').forEach(item=>item.addEventListener('click',function(){const t=this.dataset.type;if(t==='bg'){document.querySelectorAll('#shopBackgrounds .shop-item').forEach(i=>i.classList.remove('selected'));this.classList.add('selected');selectedShopBg=this.dataset.url;}else{document.querySelectorAll('#shopImages .shop-item').forEach(i=>i.classList.remove('selected'));this.classList.add('selected');selectedShopImg=this.dataset.url;}}));}
-    $('applyShopItem').addEventListener('click',async()=>{if(!activeRoom)return;const u={};if(selectedShopBg){u.bgImage=selectedShopBg;roomSettings.bgImage=selectedShopBg;updateRoomBg();}if(selectedShopImg){u.image=selectedShopImg;roomSettings.image=selectedShopImg;$('chatRoomAvatar').src=selectedShopImg;}if(Object.keys(u).length===0)return showToast('⚠️','اختر عنصراً');await updateDoc(doc(db,'rooms',activeRoom.id),u);$('settingsModal').classList.remove('active');showToast('✅','تم');loadRooms();});
-
-    function updateDeletePanel(){const d=roomSettings.deactivated||false;$('roomStatusText').innerHTML=d?'<span style="color:#ff2e63;">● معطلة</span>':'<span style="color:#2ecc71;">● نشطة</span>';$('toggleRoomStatusBtn').textContent=d?'🔄 تنشيط':'⏸️ تعطيل';$('toggleRoomStatusBtn').className=d?'submit-btn success':'submit-btn';}
-    $('toggleRoomStatusBtn').addEventListener('click',async()=>{const ns=!roomSettings.deactivated;await updateDoc(doc(db,'rooms',activeRoom.id),{deactivated:ns});roomSettings.deactivated=ns;updateDeletePanel();showToast(ns?'⏸️':'✅',ns?'تم التعطيل':'تم التنشيط');if(ns)leaveRoom();loadRooms();});
-    $('deleteRoomBtn').addEventListener('click',async()=>{if(!confirm('⚠️ حذف نهائي؟'))return;try{const ms=await getDocs(collection(db,'rooms',activeRoom.id,'messages'));ms.forEach(async d=>await deleteDoc(d.ref));}catch(e){}await deleteDoc(doc(db,'rooms',activeRoom.id));$('settingsModal').classList.remove('active');showToast('🗑️','تم');leaveRoom();loadRooms();});
-
-    function renderMessage(msg,mid){const t=msg.createdAt?.toDate?.()||new Date();const ts=t.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});const ac=(msg.senderName||'?').charAt(0);const isO=activeRoom&&msg.senderId===activeRoom.createdBy;const sd=roomStaff[msg.senderId];let sb='';if(isO)sb='<span class="staff-badge admin">👑</span>';else if(sd)sb=`<span class="staff-badge ${sd.role}">${sd.role==='admin'?'🛡️':'⭐'}</span>`;const row=document.createElement('div');row.className='msg-row';row.innerHTML=`<div class="msg-mini-avatar" data-uid="${msg.senderId}" data-name="${msg.senderName||''}" data-avatar="${msg.senderAvatar||''}">${msg.senderAvatar?`<img src="${msg.senderAvatar}" style="width:100%;height:100%;border-radius:50%;">`:ac}</div><div><div style="display:flex;align-items:center;gap:4px;"><span class="msg-sender ${isO?'owner':''}" style="color:${isO?'#ff2e63':'#fff'}">${msg.senderName||'مستخدم'}</span>${sb}${getBadge()}<span style="font-size:8px;color:rgba(255,255,255,0.4);">${ts}</span></div><div class="msg-body">${escapeHtml(msg.text)}</div></div>`;$('messagesArea').appendChild(row);row.querySelector('.msg-mini-avatar')?.addEventListener('click',(e)=>{const el=e.target.closest('.msg-mini-avatar');if(el&&el.dataset.uid!=='system')showProfile(el.dataset.uid,el.dataset.name,el.dataset.avatar);});}
+    function renderMessage(msg,mid){const t=msg.createdAt?.toDate?.()||new Date();const ts=t.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});const ac=(msg.senderName||'?').charAt(0);const isO=activeRoom&&msg.senderId===activeRoom.createdBy;const sd=roomStaff[msg.senderId];let sb='';if(isO)sb='<span class="staff-badge admin">👑</span>';else if(sd)sb=`<span class="staff-badge ${sd.role}">${sd.role==='admin'?'🛡️':'⭐'}</span>`;const row=document.createElement('div');row.className='msg-row';row.innerHTML=`<div class="msg-mini-avatar" data-uid="${msg.senderId}">${msg.senderAvatar?`<img src="${msg.senderAvatar}" style="width:100%;height:100%;border-radius:50%;">`:ac}</div><div><div style="display:flex;align-items:center;gap:4px;"><span class="msg-sender ${isO?'owner':''}" style="color:${isO?'#ff2e63':'#fff'}">${msg.senderName||'مستخدم'}</span>${sb}${getBadge()}<span style="font-size:8px;color:rgba(255,255,255,0.4);">${ts}</span></div><div class="msg-body">${escapeHtml(msg.text)}</div></div>`;$('messagesArea').appendChild(row);row.querySelector('.msg-mini-avatar')?.addEventListener('click',(e)=>{const el=e.target.closest('.msg-mini-avatar');if(el&&el.dataset.uid!=='system')showProfile(el.dataset.uid,msg.senderName,msg.senderAvatar);});}
     function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
     function scrollBottom(){requestAnimationFrame(()=>{$('messagesArea').scrollTop=$('messagesArea').scrollHeight;});}
-    function sendMessage(){let t=$('chatInput').value.trim();if(!t||!activeRoom||!currentUser)return;renderMessage({text:t,senderId:currentUser.uid,senderName:currentUser.displayName||'مستخدم',senderAvatar:currentUser.photoURL||'',createdAt:new Date()},'l'+Date.now());scrollBottom();$('chatInput').value='';$('chatInput').focus();addDoc(collection(db,'rooms',activeRoom.id,'messages'),{text:t,senderId:currentUser.uid,senderName:currentUser.displayName||'مستخدم',senderAvatar:currentUser.photoURL||'',createdAt:serverTimestamp()});}
+    function sendMessage(){let t=$('chatInput').value.trim();if(!t||!activeRoom||!currentUser)return;const msgData={text:t,senderId:currentUser.uid,senderName:currentUser.displayName||'مستخدم',senderAvatar:currentUser.photoURL||'',createdAt:new Date()};renderMessage(msgData,'l'+Date.now());scrollBottom();$('chatInput').value='';$('chatInput').focus();addDoc(collection(db,'rooms',activeRoom.id,'messages'),{...msgData,createdAt:serverTimestamp()});}
     $('sendBtn').addEventListener('click',sendMessage);
     $('chatInput').addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
     document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('active');}));
 
-    onAuthStateChanged(auth,(u)=>{currentUser=u;loadRooms();loadFriendData();startGlobalGiftsListener();if(u){onSnapshot(collection(db,'friends'),()=>loadFriendData());onSnapshot(query(collection(db,'friendRequests'),where('to','==',u.uid),where('status','==','pending')),()=>loadFriendData());}});
+    onAuthStateChanged(auth,(u)=>{currentUser=u;loadRooms();loadFriendData();startGlobalGiftsListener();if(u){onSnapshot(collection(db,'friends'),()=>{loadFriendData();if($('friendsLeftPanel').classList.contains('visible'))renderFriendsPanel();});onSnapshot(query(collection(db,'friendRequests'),where('to','==',u.uid),where('status','==','pending')),()=>{loadFriendData();if($('friendsLeftPanel').classList.contains('visible'))renderFriendsPanel();});}});
     loadRooms();startGlobalGiftsListener();
 </script>
 </body>
