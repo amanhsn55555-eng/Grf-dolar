@@ -2023,8 +2023,15 @@
         import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, doc, deleteDoc, onSnapshot, setDoc, updateDoc, getDoc, where, increment, Timestamp } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js';
         import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js';
 
-        const firebaseConfig = { apiKey: 'AIzaSyDYKCCTcurNcJslrNKqdiJCoIIK-YZArB4', authDomain: 'sbaq-fc46f.firebaseapp.com', projectId: 'sbaq-fc46f', storageBucket: 'sbaq-fc46f.appspot.com', messagingSenderId: '1026865750415', appId: '1:1026865750415:web:2d8e6c4a8a7b9c3f4e5d6a' };
-        const app = initializeApp(firebaseConfig);
+        const firebaseConfig = {
+    apiKey: "AIzaSyCPBrZMo6IYCwCDYV3HEfNcUmLUITR6VRc",
+    authDomain: "elahbes.firebaseapp.com",
+    projectId: "elahbes",
+    storageBucket: "elahbes.firebasestorage.app",
+    messagingSenderId: "800207969145",
+    appId: "1:800207969145:web:aa19b725d1c92dd48fada8"
+};
+    const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const auth = getAuth(app);
         try { enableIndexedDbPersistence(db); } catch (e) {}
